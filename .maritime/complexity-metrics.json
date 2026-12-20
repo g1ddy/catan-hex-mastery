@@ -9,7 +9,7 @@
   },
   "src/pages/GamePage.tsx": {
     "complexity": 11,
-    "loc": 80,
+    "loc": 85,
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
@@ -73,9 +73,9 @@
   },
   "src/game/core/types.ts": {
     "complexity": 1,
-    "loc": 201,
+    "loc": 202,
     "instability": 0.01,
-    "fanIn": 81,
+    "fanIn": 82,
     "fanOut": 1,
     "scanned": true
   },
@@ -249,7 +249,7 @@
   },
   "src/game/moves/execution.ts": {
     "complexity": 20,
-    "loc": 114,
+    "loc": 115,
     "instability": 0.89,
     "fanIn": 1,
     "fanOut": 8,
@@ -320,8 +320,8 @@
     "scanned": true
   },
   "src/game/moves/roll.ts": {
-    "complexity": 4,
-    "loc": 51,
+    "complexity": 5,
+    "loc": 55,
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
@@ -488,11 +488,43 @@
     "scanned": true
   },
   "src/bots/BotCoach.ts": {
-    "complexity": 2,
-    "loc": 30,
+    "complexity": 4,
+    "loc": 70,
+    "instability": 0.86,
+    "fanIn": 1,
+    "fanOut": 6,
+    "scanned": true
+  },
+  "src/bots/logic/BotCoachSearch.ts": {
+    "complexity": 6,
+    "loc": 154,
+    "instability": 0.8,
+    "fanIn": 1,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/game/ai/catan/index.ts": {
+    "complexity": 1,
+    "loc": 6,
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
+    "scanned": true
+  },
+  "src/game/ai/search/index.ts": {
+    "complexity": 1,
+    "loc": 9,
+    "instability": 0.89,
+    "fanIn": 1,
+    "fanOut": 8,
+    "scanned": true
+  },
+  "src/bots/utils/ActionUtils.ts": {
+    "complexity": 2,
+    "loc": 24,
+    "instability": 0.25,
+    "fanIn": 3,
+    "fanOut": 1,
     "scanned": true
   },
   "src/bots/logic/MoveScorer.ts": {
@@ -509,14 +541,6 @@
     "instability": 0,
     "fanIn": 8,
     "fanOut": 0,
-    "scanned": true
-  },
-  "src/bots/utils/ActionUtils.ts": {
-    "complexity": 2,
-    "loc": 24,
-    "instability": 0.33,
-    "fanIn": 2,
-    "fanOut": 1,
     "scanned": true
   },
   "src/bots/logic/OptimalMoveFilter.ts": {
@@ -1073,26 +1097,10 @@
   },
   "src/pages/SetupPage.tsx": {
     "complexity": 5,
-    "loc": 171,
+    "loc": 172,
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
-    "scanned": true
-  },
-  "src/game/ai/catan/index.ts": {
-    "complexity": 1,
-    "loc": 6,
-    "instability": 1,
-    "fanIn": 0,
-    "fanOut": 5,
-    "scanned": true
-  },
-  "src/game/ai/search/index.ts": {
-    "complexity": 1,
-    "loc": 9,
-    "instability": 1,
-    "fanIn": 0,
-    "fanOut": 8,
     "scanned": true
   },
   "src/game/analysis/index.ts": {

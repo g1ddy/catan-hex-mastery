@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "toolVersion": "0.1.0-beta.9",
-  "generatedAt": "2026-09-20T12:01:08.059Z",
+  "generatedAt": "2026-12-20T16:41:07.898Z",
   "sourceRoots": [
     "src"
   ],
@@ -11,9 +11,9 @@
     "report": "complexity-report.md"
   },
   "summary": {
-    "totalFiles": 140,
+    "totalFiles": 141,
     "healthScore": 88,
-    "scannedCount": 140,
+    "scannedCount": 141,
     "skippedCount": 0,
     "architecture": {
       "namespaces": [
@@ -33,10 +33,10 @@
         },
         {
           "folder": "src/bots",
-          "moduleCount": 13,
+          "moduleCount": 14,
           "afferentCoupling": 3,
-          "efferentCoupling": 15,
-          "instability": 0.833
+          "efferentCoupling": 17,
+          "instability": 0.85
         },
         {
           "folder": "src/features/board",
@@ -76,9 +76,9 @@
         {
           "folder": "src/game",
           "moduleCount": 60,
-          "afferentCoupling": 50,
+          "afferentCoupling": 51,
           "efferentCoupling": 1,
-          "instability": 0.02
+          "instability": 0.019
         },
         {
           "folder": "src/pages",

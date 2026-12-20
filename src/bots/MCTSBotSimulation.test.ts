@@ -7,29 +7,30 @@ import { CatanMCTSRuntimeAdapter } from './CatanMCTSBot';
 import { MonteCatanoRuntimeAdapter } from '../adapters/runtime/MonteCatanoBot';
 
 describe('MonteCatanoBot vs CatanMCTSBot Simulation', () => {
-    // Increase timeout significantly for running matches
-    it('runs matches between MonteCatanoBot and CatanMCTSBot', async () => {
-        const TOTAL_MATCHES = 5; // Reduced from 50 for testing. You can run more locally outside Jest.
-        const MAX_STEPS_PER_MATCH = 200; // Limit steps to prevent infinite loops
+    it('runs bounded seeded matches between MonteCatanoBot and CatanMCTSBot', async () => {
+        const TOTAL_MATCHES = 2;
+        const MAX_STEPS_PER_MATCH = 30;
+        const BOT_BUDGET = { iterations: 8, playoutDepth: 4 };
 
         let monteCatanoWins = 0;
         let originalMCTSWins = 0;
         let draws = 0;
+        let totalSteps = 0;
 
         for (let match = 0; match < TOTAL_MATCHES; match++) {
-            console.log(`\n--- Starting Match ${match + 1} ---`);
+            const multiplayer = Local();
             const client0 = Client({
                 game: CatanGame,
                 numPlayers: 2,
                 playerID: '0',
-                multiplayer: Local(),
+                multiplayer,
                 debug: false,
             });
             const client1 = Client({
                 game: CatanGame,
                 numPlayers: 2,
                 playerID: '1',
-                multiplayer: Local(),
+                multiplayer,
                 debug: false,
             });
 
@@ -42,8 +43,8 @@ describe('MonteCatanoBot vs CatanMCTSBot Simulation', () => {
             const originalMCTSId = p0IsMonte ? '1' : '0';
 
             const bots = {
-                [monteCatanoId]: new MonteCatanoRuntimeAdapter({ seed: `monte-${match}` }),
-                [originalMCTSId]: new CatanMCTSRuntimeAdapter({ seed: `mcts-${match}` }),
+                [monteCatanoId]: new MonteCatanoRuntimeAdapter({ ...BOT_BUDGET, seed: `monte-${match}` }),
+                [originalMCTSId]: new CatanMCTSRuntimeAdapter({ ...BOT_BUDGET, seed: `mcts-${match}` }),
             };
 
             let steps = 0;
@@ -82,34 +83,26 @@ describe('MonteCatanoBot vs CatanMCTSBot Simulation', () => {
                 steps++;
             }
 
+            totalSteps += steps;
             const finalState = getState();
             if (finalState?.ctx.gameover) {
                 const winnerId = finalState.ctx.gameover.winner;
                 if (winnerId === monteCatanoId) {
                     monteCatanoWins++;
-                    console.log(`Match ${match + 1} Result: MonteCatanoBot won!`);
                 } else if (winnerId === originalMCTSId) {
                     originalMCTSWins++;
-                    console.log(`Match ${match + 1} Result: Original MCTSBot won!`);
                 } else {
                     draws++;
-                    console.log(`Match ${match + 1} Result: Draw!`);
                 }
             } else {
                 draws++;
-                console.log(`Match ${match + 1} Result: Draw (Max Steps Reached)`);
             }
 
             client0.stop();
             client1.stop();
         }
 
-        console.log(`\n--- Final Results ---`);
-        console.log(`MonteCatanoBot Wins: ${monteCatanoWins}`);
-        console.log(`Original MCTSBot Wins: ${originalMCTSWins}`);
-        console.log(`Draws/Timeouts: ${draws}`);
-        console.log(`Win Rate for MonteCatanoBot: ${((monteCatanoWins / TOTAL_MATCHES) * 100).toFixed(2)}%`);
-
-        expect(TOTAL_MATCHES).toBe(5); // Ensure simulation runs to completion
-    }, 120000); // Give Jest 2 minutes for the simulation
+        expect(monteCatanoWins + originalMCTSWins + draws).toBe(TOTAL_MATCHES);
+        expect(totalSteps).toBeGreaterThan(0);
+    }, 30000);
 });

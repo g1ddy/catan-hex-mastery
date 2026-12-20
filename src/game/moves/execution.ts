@@ -35,6 +35,7 @@ export function executeCatanMove(
       },
     },
     random,
+    silent: true,
   };
 
   switch (action.move) {

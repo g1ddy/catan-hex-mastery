@@ -135,6 +135,7 @@ export interface MoveContext {
   ctx: GameContext;
   events: GameEvents;
   random: GameRandom;
+  silent?: boolean;
 }
 
 export type MoveHandler<Args extends unknown[] = []> =
