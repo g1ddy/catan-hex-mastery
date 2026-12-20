@@ -44,9 +44,10 @@ export function SetupPage() {
 
   // Unified start handler
   const startGame = (numPlayers: number, mode: string, numBots: number = 0) => {
+    const search = location.search || window.location.search;
     navigate({
         pathname: '/game',
-        search: location.search
+        search
     }, {
         state: {
             numPlayers,

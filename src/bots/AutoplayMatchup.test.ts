@@ -71,7 +71,7 @@ describe('Autoplay Matchup: Balanced vs CatanMCTS vs MonteCatano', () => {
             expect(resBalanced.action.payload.type).toBe('placeSettlement');
 
             // Test CatanMCTSBot
-            const mcts = new CatanMCTSRuntimeAdapter();
+            const mcts = new CatanMCTSRuntimeAdapter({ iterations: 8, playoutDepth: 4, seed: 'direct-mcts' });
             const resMcts = await mcts.play(state, activePlayer);
             expect(resMcts).toBeDefined();
             expect(resMcts.action).toBeDefined();
@@ -79,7 +79,7 @@ describe('Autoplay Matchup: Balanced vs CatanMCTS vs MonteCatano', () => {
             expect(resMcts.action.payload.type).toBe('placeSettlement');
 
             // Test MonteCatanoBot
-            const monte = new MonteCatanoRuntimeAdapter();
+            const monte = new MonteCatanoRuntimeAdapter({ iterations: 8, playoutDepth: 4, seed: 'direct-monte' });
             const resMonte = await monte.play(state, activePlayer);
             expect(resMonte).toBeDefined();
             expect(resMonte.action).toBeDefined();
@@ -103,8 +103,8 @@ describe('Autoplay Matchup: Balanced vs CatanMCTS vs MonteCatano', () => {
 
             const bots = {
                 '0': new BalancedBot({ enumerate: adaptedEnumerate, seed: 'test-seed-123' }),
-                '1': new CatanMCTSRuntimeAdapter({ seed: 'test-seed-123' }),
-                '2': new MonteCatanoRuntimeAdapter({ seed: 'test-seed-123' }),
+                '1': new CatanMCTSRuntimeAdapter({ iterations: 8, playoutDepth: 4, seed: 'test-seed-123' }),
+                '2': new MonteCatanoRuntimeAdapter({ iterations: 8, playoutDepth: 4, seed: 'test-seed-123' }),
             };
 
             let steps = 0;
@@ -162,8 +162,8 @@ describe('Autoplay Matchup: Balanced vs CatanMCTS vs MonteCatano', () => {
 
             const bots = {
                 '0': new BalancedBot({ enumerate: adaptedEnumerate, seed: 'gameplay-seed' }),
-                '1': new CatanMCTSRuntimeAdapter({ seed: 'gameplay-seed' }),
-                '2': new MonteCatanoRuntimeAdapter({ seed: 'gameplay-seed' }),
+                '1': new CatanMCTSRuntimeAdapter({ iterations: 8, playoutDepth: 4, seed: 'gameplay-seed' }),
+                '2': new MonteCatanoRuntimeAdapter({ iterations: 8, playoutDepth: 4, seed: 'gameplay-seed' }),
             };
 
             let steps = 0;

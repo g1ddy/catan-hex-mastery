@@ -42,8 +42,13 @@ export function GamePage() {
     const botNamesResult: Record<string, string> = {};
 
     const startBotIndex = numPlayers - numBots;
-    const scenarioKey = new URLSearchParams(location.search).get('bot_scenario');
-    const botScenario = scenarioKey ? BOT_SCENARIOS[scenarioKey] : undefined;
+    const scenarioKey =
+      new URLSearchParams(location.search).get('bot_scenario') ??
+      new URLSearchParams(window.location.search).get('bot_scenario');
+    const botScenario =
+      scenarioKey && Object.prototype.hasOwnProperty.call(BOT_SCENARIOS, scenarioKey)
+        ? BOT_SCENARIOS[scenarioKey]
+        : undefined;
 
     for (let botTypeIndex = 0, i = startBotIndex; i < numPlayers; i++, botTypeIndex++) {
       const botConfig = botScenario

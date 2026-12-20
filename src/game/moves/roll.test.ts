@@ -32,7 +32,7 @@ jest.mock('../mechanics/resources', () => ({
     countResources: jest.fn(() => 0)
 }));
 
-type MoveFunction = (args: { G: GameState; random: MockRandom; events: MockEvents; ctx: MockCtx }) => void | 'INVALID_MOVE';
+type MoveFunction = (args: { G: GameState; random: MockRandom; events: MockEvents; ctx: MockCtx; silent?: boolean }) => void | 'INVALID_MOVE';
 
 describe('Dice Moves', () => {
     let G: GameState;
@@ -108,6 +108,22 @@ describe('Dice Moves', () => {
             expect(() => {
                 resolveRollMove({ G, random: mockRandom, events: mockEvents, ctx: mockCtx });
             }).toThrow("Game is not in ROLLING status.");
+        });
+
+        it('suppresses console.log when silent is true for simulated roll transitions', () => {
+            const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+            try {
+                rollDiceMove({ G, random: mockRandom, events: mockEvents, ctx: mockCtx, silent: true });
+                mockRandom.Die.mockReturnValueOnce(2).mockReturnValueOnce(4);
+                resolveRollMove({ G, random: mockRandom, events: mockEvents, ctx: mockCtx, silent: true });
+
+                expect(logSpy).not.toHaveBeenCalled();
+
+                rollDiceMove({ G, random: mockRandom, events: mockEvents, ctx: mockCtx });
+                expect(logSpy).toHaveBeenCalledWith('[Move] rollDice');
+            } finally {
+                logSpy.mockRestore();
+            }
         });
     });
 });
