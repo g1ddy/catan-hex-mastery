@@ -9,14 +9,6 @@ import {
     EXPANSIVE_MCTS_PROFILE,
     MCTS_BOT_PROFILES,
 } from './profiles/MctsBotProfile';
-import {
-    AggressiveMCTSBot,
-    BalancedMCTSBot,
-    CatanMCTSRuntimeAdapter,
-    DefensiveMCTSBot,
-    ExpansiveMCTSBot,
-} from '../adapters/runtime/CatanMCTSBot';
-import { Bot } from '../adapters/runtime/boardgame';
 import { CatanEvaluator } from '../game/ai/catan/CatanEvaluator';
 import { CatanSearchGame } from '../game/ai/catan/CatanSearchGame';
 import { createMockGameState, createTestPlayer } from '../game/testUtils';
@@ -83,10 +75,10 @@ function createGameplayState(currentPlayer = '0', stage: GameStage = STAGES.ACTI
 
 describe('Converged CatanMCTSBot & Strategy Counterparts', () => {
     describe('1. Architectural Boundary & Configuration', () => {
-        it('operates as a framework-neutral bot without extending boardgame.io Bot and uses fast rollout defaults', () => {
+        it('implements CatanPlayerBot with fast rollout defaults', () => {
             const bot = new CatanMCTSBot();
 
-            expect(bot).not.toBeInstanceOf(Bot);
+            expect(bot.name).toBe(BALANCED_MCTS_PROFILE.name);
             expect(bot.profile).toEqual(BALANCED_MCTS_PROFILE);
             expect(bot.iterations).toBe(80);
             expect(bot.maxDepth).toBe(12);
@@ -115,33 +107,6 @@ describe('Converged CatanMCTSBot & Strategy Counterparts', () => {
             const botPrecedence = new CatanMCTSBot({ playoutDepth: 9, maxDepth: 20 });
             expect(botPrecedence.maxDepth).toBe(9);
         });
-
-        it('isolates boardgame.io Bot inheritance inside adapters/runtime for all four MCTS counterparts', async () => {
-            const adapters = [
-                new CatanMCTSRuntimeAdapter({ iterations: 6, playoutDepth: 3, seed: 'a0' }),
-                new BalancedMCTSBot({ iterations: 6, playoutDepth: 3, seed: 'a1' }),
-                new AggressiveMCTSBot({ iterations: 6, playoutDepth: 3, seed: 'a2' }),
-                new DefensiveMCTSBot({ iterations: 6, playoutDepth: 3, seed: 'a3' }),
-                new ExpansiveMCTSBot({ iterations: 6, playoutDepth: 3, seed: 'a4' }),
-            ];
-
-            const { game } = createSetupState('0');
-            const rawCtx: any = {
-                currentPlayer: '0',
-                turn: 1,
-                phase: PHASES.SETUP,
-                activePlayers: { '0': STAGES.PLACE_SETTLEMENT },
-                numPlayers: 2,
-                gameover: null,
-            };
-
-            for (const adapter of adapters) {
-                expect(adapter).toBeInstanceOf(Bot);
-                const result = await adapter.play({ G: game, ctx: rawCtx }, '0');
-                expect(result?.action?.type).toBe('MAKE_MOVE');
-                expect(result?.action?.payload?.type).toBe('placeSettlement');
-            }
-        });
     });
 
     describe('2. Strategy Counterpart Differentiation', () => {
@@ -153,7 +118,6 @@ describe('Converged CatanMCTSBot & Strategy Counterparts', () => {
                 'expansive',
             ]);
 
-            // Defensive values vertical city + ore/wheat engine highest
             expect(DEFENSIVE_MCTS_PROFILE.evaluatorWeights.cities).toBeGreaterThan(
                 EXPANSIVE_MCTS_PROFILE.evaluatorWeights.cities ?? 0
             );
@@ -161,7 +125,6 @@ describe('Converged CatanMCTSBot & Strategy Counterparts', () => {
                 EXPANSIVE_MCTS_PROFILE.evaluatorWeights.synergyOreWheat ?? 0
             );
 
-            // Expansive values settlements, roads, and settlement spots highest
             expect(EXPANSIVE_MCTS_PROFILE.evaluatorWeights.settlements).toBeGreaterThan(
                 DEFENSIVE_MCTS_PROFILE.evaluatorWeights.settlements ?? 0
             );
@@ -169,7 +132,6 @@ describe('Converged CatanMCTSBot & Strategy Counterparts', () => {
                 DEFENSIVE_MCTS_PROFILE.evaluatorWeights.roadLength ?? 0
             );
 
-            // Aggressive values production advantage (opponent pressure) highest
             expect(AGGRESSIVE_MCTS_PROFILE.evaluatorWeights.productionAdvantage).toBeGreaterThan(
                 BALANCED_MCTS_PROFILE.evaluatorWeights.productionAdvantage ?? 0
             );
@@ -235,31 +197,29 @@ describe('Converged CatanMCTSBot & Strategy Counterparts', () => {
     });
 
     describe('3. Lifecycle, Determinism & Safety', () => {
-        it('handles setup, rolling, acting, robber, inactive, and terminal states', async () => {
+        it('handles setup, rolling, acting, robber, inactive, and terminal states via chooseMove', () => {
             const setup = createSetupState('0');
             const bot = new CatanMCTSBot({ iterations: 10, playoutDepth: 4, seed: 'lifecycle-seed' });
 
-            const setupRes = await bot.play({ G: setup.game, ctx: setup.ctx }, '0');
-            expect(setupRes?.action?.payload?.type).toBe('placeSettlement');
+            const setupRes = bot.chooseMove({ G: setup.game, ctx: setup.ctx, playerID: '0' });
+            expect(setupRes?.action.move).toBe('placeSettlement');
 
             const rolling = createGameplayState('0', STAGES.ROLLING);
-            const rollRes = await bot.play({ G: rolling.game, ctx: rolling.ctx }, '0');
-            expect(['rollDice', 'resolveRoll']).toContain(rollRes?.action?.payload?.type);
+            const rollRes = bot.chooseMove({ G: rolling.game, ctx: rolling.ctx, playerID: '0' });
+            expect(['rollDice', 'resolveRoll']).toContain(rollRes?.action.move);
 
             const robber = createGameplayState('0', STAGES.ROBBER);
-            const robberRes = await bot.play({ G: robber.game, ctx: robber.ctx }, '0');
-            expect(robberRes?.action?.payload?.type).toBe('dismissRobber');
+            const robberRes = bot.chooseMove({ G: robber.game, ctx: robber.ctx, playerID: '0' });
+            expect(robberRes?.action.move).toBe('dismissRobber');
 
             const acting = createGameplayState('0', STAGES.ACTING);
-            const inactiveRes = await bot.play({ G: acting.game, ctx: acting.ctx }, '1');
-            expect(inactiveRes).toBeUndefined();
+            expect(bot.chooseMove({ G: acting.game, ctx: acting.ctx, playerID: '1' })).toBeNull();
 
             acting.ctx.gameover = { winner: '0' };
-            const terminalRes = await bot.play({ G: acting.game, ctx: acting.ctx }, '0');
-            expect(terminalRes).toBeUndefined();
+            expect(bot.chooseMove({ G: acting.game, ctx: acting.ctx, playerID: '0' })).toBeNull();
         });
 
-        it('produces identical results for a fixed seed, respects budget, and does not mutate input state', async () => {
+        it('produces identical decisions for a fixed seed, respects budget, and does not mutate input state', () => {
             const { game, ctx } = createGameplayState('0', STAGES.ACTING);
             const snapshot = JSON.stringify({ game, ctx });
 
@@ -276,12 +236,12 @@ describe('Converged CatanMCTSBot & Strategy Counterparts', () => {
                 profile: EXPANSIVE_MCTS_PROFILE,
             });
 
-            const res1 = await bot1.play({ G: game, ctx }, '0');
-            const res2 = await bot2.play({ G: game, ctx }, '0');
+            const res1 = bot1.chooseMove({ G: game, ctx, playerID: '0' });
+            const res2 = bot2.chooseMove({ G: game, ctx, playerID: '0' });
 
             expect(res1).toEqual(res2);
-            expect(res1.iterations).toBe(20);
-            expect(res1.rootVisits).toBe(20);
+            expect(res1?.metadata?.iterations).toBe(20);
+            expect(res1?.metadata?.rootVisits).toBe(20);
             expect(JSON.stringify({ game, ctx })).toBe(snapshot);
         });
     });

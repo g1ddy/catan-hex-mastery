@@ -2,22 +2,24 @@ import { BalancedBot } from './BalancedBot';
 import { AggressiveBot } from './AggressiveBot';
 import { DefensiveBot } from './DefensiveBot';
 import { ExpansiveBot } from './ExpansiveBot';
+import { CatanMCTSBot } from './CatanMCTSBot';
+import { RandomCatanBot } from './RandomBot';
 import {
-    AggressiveMCTSBot,
-    BalancedMCTSBot,
-    DefensiveMCTSBot,
-    ExpansiveMCTSBot,
-} from '../adapters/runtime/CatanMCTSBot';
-import { RandomBot, Bot } from '../adapters/runtime/boardgame';
+    AGGRESSIVE_MCTS_PROFILE,
+    BALANCED_MCTS_PROFILE,
+    DEFENSIVE_MCTS_PROFILE,
+    EXPANSIVE_MCTS_PROFILE,
+} from './profiles/MctsBotProfile';
+import type { CatanBotFactory } from './CatanPlayerBot';
 
 export type BotTier = 'fast' | 'deep';
 export type BotPresetId = 'fast' | 'deep' | 'mixed';
 
 export interface BotPoolEntry {
     readonly id: string;
-    readonly class: typeof Bot;
     readonly name: string;
     readonly tier: BotTier;
+    readonly createBot: CatanBotFactory;
 }
 
 export interface BotPresetConfig {
@@ -28,17 +30,37 @@ export interface BotPresetConfig {
 }
 
 export const FAST_BOT_POOL: readonly BotPoolEntry[] = Object.freeze([
-    { id: 'balanced', class: BalancedBot, name: 'Balanced', tier: 'fast' },
-    { id: 'aggressive', class: AggressiveBot, name: 'Aggressive Bot', tier: 'fast' },
-    { id: 'defensive', class: DefensiveBot, name: 'Defensive Bot', tier: 'fast' },
-    { id: 'expansive', class: ExpansiveBot, name: 'Expansive Bot', tier: 'fast' },
+    { id: 'balanced', name: 'Balanced', tier: 'fast', createBot: (config) => new BalancedBot(config) },
+    { id: 'aggressive', name: 'Aggressive Bot', tier: 'fast', createBot: (config) => new AggressiveBot(config) },
+    { id: 'defensive', name: 'Defensive Bot', tier: 'fast', createBot: (config) => new DefensiveBot(config) },
+    { id: 'expansive', name: 'Expansive Bot', tier: 'fast', createBot: (config) => new ExpansiveBot(config) },
 ]);
 
 export const DEEP_BOT_POOL: readonly BotPoolEntry[] = Object.freeze([
-    { id: 'balanced-mcts', class: BalancedMCTSBot, name: 'Balanced (MCTS)', tier: 'deep' },
-    { id: 'aggressive-mcts', class: AggressiveMCTSBot, name: 'Aggressive (MCTS)', tier: 'deep' },
-    { id: 'defensive-mcts', class: DefensiveMCTSBot, name: 'Defensive (MCTS)', tier: 'deep' },
-    { id: 'expansive-mcts', class: ExpansiveMCTSBot, name: 'Expansive (MCTS)', tier: 'deep' },
+    {
+        id: 'balanced-mcts',
+        name: 'Balanced (MCTS)',
+        tier: 'deep',
+        createBot: (config) => new CatanMCTSBot({ ...config, profile: BALANCED_MCTS_PROFILE }),
+    },
+    {
+        id: 'aggressive-mcts',
+        name: 'Aggressive (MCTS)',
+        tier: 'deep',
+        createBot: (config) => new CatanMCTSBot({ ...config, profile: AGGRESSIVE_MCTS_PROFILE }),
+    },
+    {
+        id: 'defensive-mcts',
+        name: 'Defensive (MCTS)',
+        tier: 'deep',
+        createBot: (config) => new CatanMCTSBot({ ...config, profile: DEFENSIVE_MCTS_PROFILE }),
+    },
+    {
+        id: 'expansive-mcts',
+        name: 'Expansive (MCTS)',
+        tier: 'deep',
+        createBot: (config) => new CatanMCTSBot({ ...config, profile: EXPANSIVE_MCTS_PROFILE }),
+    },
 ]);
 
 export const MIXED_BOT_POOL: readonly BotPoolEntry[] = Object.freeze([
@@ -114,16 +136,23 @@ export function selectBotsForPreset(
     return selected;
 }
 
-export const BOT_CYCLE: Array<{ class: typeof Bot; name: string }> = [
+export const RANDOM_BOT_ENTRY: BotPoolEntry = Object.freeze<BotPoolEntry>({
+    id: 'random',
+    name: 'Random Bot',
+    tier: 'fast',
+    createBot: (config) => new RandomCatanBot(config),
+});
+
+export const BOT_CYCLE: readonly BotPoolEntry[] = Object.freeze([
     ...FAST_BOT_POOL,
     ...DEEP_BOT_POOL,
-    { class: RandomBot, name: 'Random Bot' },
-];
+    RANDOM_BOT_ENTRY,
+]);
 
-export const BOT_SCENARIOS: Record<string, Array<{ class: typeof Bot; name: string }>> = {
+export const BOT_SCENARIOS: Readonly<Record<string, readonly BotPoolEntry[]>> = Object.freeze({
     'fast-autoplay': [
         FAST_BOT_POOL[0],
         FAST_BOT_POOL[1],
         FAST_BOT_POOL[2],
     ],
-};
+});

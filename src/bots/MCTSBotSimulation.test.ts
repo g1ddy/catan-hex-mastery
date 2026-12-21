@@ -2,8 +2,11 @@
  * @jest-environment jsdom
  */
 import { Client, Local } from '../adapters/runtime/boardgame';
+import { toGameContext } from '../adapters/runtime/boardgameMoves';
 import { CatanGame } from '../game/Game';
-import { BalancedMCTSBot, AggressiveMCTSBot } from '../adapters/runtime/CatanMCTSBot';
+import { CatanMCTSBot } from './CatanMCTSBot';
+import { AGGRESSIVE_MCTS_PROFILE, BALANCED_MCTS_PROFILE } from './profiles/MctsBotProfile';
+import type { CatanPlayerBot } from './CatanPlayerBot';
 
 describe('Converged MCTS Counterpart Simulation', () => {
     it('runs bounded seeded matches between Balanced (MCTS) and Aggressive (MCTS)', async () => {
@@ -36,49 +39,42 @@ describe('Converged MCTS Counterpart Simulation', () => {
             client0.start();
             client1.start();
 
-            // Alternate starting positions to be fair
             const p0IsBalanced = match % 2 === 0;
             const balancedId = p0IsBalanced ? '0' : '1';
             const aggressiveId = p0IsBalanced ? '1' : '0';
 
-            const bots = {
-                [balancedId]: new BalancedMCTSBot({ ...BOT_BUDGET, seed: `balanced-mcts-${match}` }),
-                [aggressiveId]: new AggressiveMCTSBot({ ...BOT_BUDGET, seed: `aggressive-mcts-${match}` }),
+            const bots: Record<string, CatanPlayerBot> = {
+                [balancedId]: new CatanMCTSBot({
+                    ...BOT_BUDGET,
+                    profile: BALANCED_MCTS_PROFILE,
+                    seed: `balanced-mcts-${match}`,
+                }),
+                [aggressiveId]: new CatanMCTSBot({
+                    ...BOT_BUDGET,
+                    profile: AGGRESSIVE_MCTS_PROFILE,
+                    seed: `aggressive-mcts-${match}`,
+                }),
             };
 
             let steps = 0;
-            // Use Client state directly since MCTSBot expects the full `State` object
             const getState = () => client0.getState();
 
             while (getState() && !getState()?.ctx.gameover && steps < MAX_STEPS_PER_MATCH) {
-                const state = getState() as any;
+                const state = getState();
                 if (!state) break;
 
-                const activePlayers = state.ctx.activePlayers ? Object.keys(state.ctx.activePlayers) : [state.ctx.currentPlayer];
-                let moved = false;
+                const ctx = toGameContext(state.ctx);
+                const playerID = ctx.currentPlayer;
+                const bot = bots[playerID];
+                if (!bot) break;
 
-                for (const playerID of activePlayers) {
-                    const bot = bots[playerID];
-                    if (!bot) continue;
+                const decision = await bot.chooseMove({ G: state.G, ctx, playerID });
+                if (!decision) break;
 
-                    const result = await bot.play(state, playerID);
-                    if (result && result.action) {
-                        const { action } = result;
-                        const moveName = 'payload' in action ? action.payload.type : (action as any).type || (action as any).move;
-                        const args = 'payload' in action ? action.payload.args : (action as any).payload?.args || (action as any).args || [];
-
-                        const client = playerID === '0' ? client0 : client1;
-                        if (moveName && client.moves[moveName]) {
-                            client.moves[moveName](...args);
-                            moved = true;
-                            break; // Stop active player iteration so we refresh state
-                        }
-                    }
-                }
-
-                if (!moved) {
-                    break;
-                }
+                const client = playerID === '0' ? client0 : client1;
+                const moveFn = client.moves[decision.action.move];
+                if (!moveFn) break;
+                moveFn(...decision.action.args);
                 steps++;
             }
 

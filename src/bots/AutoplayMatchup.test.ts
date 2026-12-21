@@ -4,7 +4,9 @@
 import { Client, Local } from '../adapters/runtime/boardgame';
 import { CatanGame } from '../game/Game';
 import { BalancedBot } from './BalancedBot';
-import { BalancedMCTSBot, AggressiveMCTSBot } from '../adapters/runtime/CatanMCTSBot';
+import { CatanMCTSBot } from './CatanMCTSBot';
+import { AGGRESSIVE_MCTS_PROFILE, BALANCED_MCTS_PROFILE } from './profiles/MctsBotProfile';
+import type { CatanPlayerBot } from './CatanPlayerBot';
 import {
     BOT_PRESETS,
     DEEP_BOT_POOL,
@@ -12,15 +14,8 @@ import {
     MIXED_BOT_POOL,
     selectBotsForPreset,
 } from './botCycle';
-import { enumerate } from '../game/rules/enumerator';
 import { toGameContext } from '../adapters/runtime/boardgameMoves';
 import { PHASES } from '../game/core/constants';
-import { GameState, GameAction } from '../game/core/types';
-import { Ctx } from '../adapters/runtime/boardgame';
-
-const adaptedEnumerate = (G: GameState, ctx: Ctx, playerID: string): GameAction[] => {
-    return enumerate(G, toGameContext(ctx), playerID);
-};
 
 describe('Bot Presets & Autoplay Matchup', () => {
     describe('1. Bot Pool Presets (Fast, Deep, Mixed)', () => {
@@ -54,7 +49,7 @@ describe('Bot Presets & Autoplay Matchup', () => {
     });
 
     describe('2. Direct Bot Invocation', () => {
-        it('invokes fast and MCTS bots through the autoplay path and receives legal action payloads', async () => {
+        it('invokes fast and MCTS bots through CatanPlayerBot.chooseMove and receives legal BotMove decisions', async () => {
             const client = Client({
                 game: CatanGame,
                 numPlayers: 3,
@@ -65,22 +60,30 @@ describe('Bot Presets & Autoplay Matchup', () => {
             const state = client.getState();
             expect(state).toBeDefined();
             if (!state) throw new Error('State is null');
-            const activePlayer = state.ctx.currentPlayer;
+            const ctx = toGameContext(state.ctx);
+            const activePlayer = ctx.currentPlayer;
 
-            const balanced = new BalancedBot({ enumerate: adaptedEnumerate });
-            const resBalanced = await balanced.play(state, activePlayer);
-            expect(resBalanced?.action?.type).toBe('MAKE_MOVE');
-            expect(resBalanced?.action?.payload?.type).toBe('placeSettlement');
+            const balanced = new BalancedBot({ seed: 'direct-fast' });
+            const resBalanced = await balanced.chooseMove({ G: state.G, ctx, playerID: activePlayer });
+            expect(resBalanced?.action.move).toBe('placeSettlement');
 
-            const balancedMcts = new BalancedMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'direct-bal' });
-            const resBalancedMcts = await balancedMcts.play(state, activePlayer);
-            expect(resBalancedMcts?.action?.type).toBe('MAKE_MOVE');
-            expect(resBalancedMcts?.action?.payload?.type).toBe('placeSettlement');
+            const balancedMcts = new CatanMCTSBot({
+                iterations: 8,
+                playoutDepth: 4,
+                seed: 'direct-bal',
+                profile: BALANCED_MCTS_PROFILE,
+            });
+            const resBalancedMcts = await balancedMcts.chooseMove({ G: state.G, ctx, playerID: activePlayer });
+            expect(resBalancedMcts?.action.move).toBe('placeSettlement');
 
-            const aggressiveMcts = new AggressiveMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'direct-agg' });
-            const resAggressiveMcts = await aggressiveMcts.play(state, activePlayer);
-            expect(resAggressiveMcts?.action?.type).toBe('MAKE_MOVE');
-            expect(resAggressiveMcts?.action?.payload?.type).toBe('placeSettlement');
+            const aggressiveMcts = new CatanMCTSBot({
+                iterations: 8,
+                playoutDepth: 4,
+                seed: 'direct-agg',
+                profile: AGGRESSIVE_MCTS_PROFILE,
+            });
+            const resAggressiveMcts = await aggressiveMcts.chooseMove({ G: state.G, ctx, playerID: activePlayer });
+            expect(resAggressiveMcts?.action.move).toBe('placeSettlement');
 
             client.stop();
         });
@@ -97,10 +100,10 @@ describe('Bot Presets & Autoplay Matchup', () => {
 
             Object.values(clients).forEach((c) => c.start());
 
-            const bots = {
-                '0': new BalancedBot({ enumerate: adaptedEnumerate, seed: 'test-seed-123' }),
-                '1': new BalancedMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'test-seed-123' }),
-                '2': new AggressiveMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'test-seed-123' }),
+            const bots: Record<string, CatanPlayerBot> = {
+                '0': new BalancedBot({ seed: 'test-seed-123' }),
+                '1': new CatanMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'test-seed-123', profile: BALANCED_MCTS_PROFILE }),
+                '2': new CatanMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'test-seed-123', profile: AGGRESSIVE_MCTS_PROFILE }),
             };
 
             let steps = 0;
@@ -112,31 +115,18 @@ describe('Bot Presets & Autoplay Matchup', () => {
                     break;
                 }
 
-                const activePlayers = state.ctx.activePlayers
-                    ? Object.keys(state.ctx.activePlayers)
-                    : [state.ctx.currentPlayer];
+                const ctx = toGameContext(state.ctx);
+                const playerID = ctx.currentPlayer;
+                const bot = bots[playerID];
+                const client = clients[playerID];
+                if (!bot || !client) break;
 
-                let moved = false;
-                for (const playerID of activePlayers) {
-                    const bot = bots[playerID as keyof typeof bots];
-                    const client = clients[playerID];
-                    if (!bot || !client) continue;
+                const decision = await bot.chooseMove({ G: state.G, ctx, playerID });
+                if (!decision) break;
 
-                    const result = await bot.play(state, playerID);
-                    if (result && result.action) {
-                        const action = result.action;
-                        const moveName = action.payload ? action.payload.type : action.type;
-                        const args = action.payload ? action.payload.args : [];
-
-                        if (moveName && client.moves[moveName]) {
-                            client.moves[moveName](...args);
-                            moved = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (!moved) break;
+                const moveFn = client.moves[decision.action.move];
+                if (!moveFn) break;
+                moveFn(...decision.action.args);
                 steps++;
             }
 
@@ -156,10 +146,10 @@ describe('Bot Presets & Autoplay Matchup', () => {
 
             Object.values(clients).forEach((c) => c.start());
 
-            const bots = {
-                '0': new BalancedBot({ enumerate: adaptedEnumerate, seed: 'gameplay-seed' }),
-                '1': new BalancedMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'gameplay-seed' }),
-                '2': new AggressiveMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'gameplay-seed' }),
+            const bots: Record<string, CatanPlayerBot> = {
+                '0': new BalancedBot({ seed: 'gameplay-seed' }),
+                '1': new CatanMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'gameplay-seed', profile: BALANCED_MCTS_PROFILE }),
+                '2': new CatanMCTSBot({ iterations: 8, playoutDepth: 4, seed: 'gameplay-seed', profile: AGGRESSIVE_MCTS_PROFILE }),
             };
 
             let steps = 0;
@@ -174,31 +164,18 @@ describe('Bot Presets & Autoplay Matchup', () => {
                     turnProgressedInGameplay = true;
                 }
 
-                const activePlayers = state.ctx.activePlayers
-                    ? Object.keys(state.ctx.activePlayers)
-                    : [state.ctx.currentPlayer];
+                const ctx = toGameContext(state.ctx);
+                const playerID = ctx.currentPlayer;
+                const bot = bots[playerID];
+                const client = clients[playerID];
+                if (!bot || !client) break;
 
-                let moved = false;
-                for (const playerID of activePlayers) {
-                    const bot = bots[playerID as keyof typeof bots];
-                    const client = clients[playerID];
-                    if (!bot || !client) continue;
+                const decision = await bot.chooseMove({ G: state.G, ctx, playerID });
+                if (!decision) break;
 
-                    const result = await bot.play(state, playerID);
-                    if (result && result.action) {
-                        const action = result.action;
-                        const moveName = action.payload ? action.payload.type : action.type;
-                        const args = action.payload ? action.payload.args : [];
-
-                        if (moveName && client.moves[moveName]) {
-                            client.moves[moveName](...args);
-                            moved = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (!moved) break;
+                const moveFn = client.moves[decision.action.move];
+                if (!moveFn) break;
+                moveFn(...decision.action.args);
                 steps++;
             }
 

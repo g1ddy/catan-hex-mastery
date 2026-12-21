@@ -1,4 +1,3 @@
-import type { GameContext, GameState, MakeMoveAction } from '../game/core/types';
 import {
     CatanEvaluator,
     CatanRolloutPolicy,
@@ -9,9 +8,9 @@ import {
 } from '../game/ai/catan';
 import { MctsEngine, UctSelectionPolicy } from '../game/ai/search';
 import { BALANCED_MCTS_PROFILE, type MctsBotProfile } from './profiles/MctsBotProfile';
+import type { BotConfig, BotDecision, BotTurnInput, CatanPlayerBot } from './CatanPlayerBot';
 
-export interface CatanMCTSBotConfig {
-    seed?: string | number;
+export interface CatanMCTSBotConfig extends BotConfig {
     iterations?: number;
     playoutDepth?: number;
     maxDepth?: number;
@@ -34,7 +33,8 @@ const DEFAULT_ROLLOUT_EVAL_WEIGHT = 0;
  * Uses fast base-weight rollouts (`rolloutEvalWeight: 0`) by default and applies
  * full strategic `CatanEvaluator` scoring at rollout leaves to keep turn latency snappy.
  */
-export class CatanMCTSBot {
+export class CatanMCTSBot implements CatanPlayerBot {
+    public readonly name: string;
     public readonly iterations: number;
     public readonly maxDepth: number;
     public readonly explorationConstant: number;
@@ -48,6 +48,7 @@ export class CatanMCTSBot {
 
     constructor(config: CatanMCTSBotConfig = {}) {
         this.profile = config.profile ?? BALANCED_MCTS_PROFILE;
+        this.name = this.profile.name;
         this.iterations = config.iterations ?? DEFAULT_ITERATIONS;
         this.maxDepth = config.playoutDepth ?? config.maxDepth ?? DEFAULT_PLAYOUT_DEPTH;
         this.explorationConstant = config.explorationConstant ?? DEFAULT_EXPLORATION_CONSTANT;
@@ -73,11 +74,9 @@ export class CatanMCTSBot {
         });
     }
 
-    async play(state: { G: GameState; ctx: GameContext }, playerID: string): Promise<any> {
-        const { G, ctx: context } = state;
-
-        if (playerID !== context.currentPlayer) {
-            return undefined;
+    chooseMove({ G, ctx: context, playerID }: BotTurnInput): BotDecision | null {
+        if (context.gameover || playerID !== context.currentPlayer) {
+            return null;
         }
 
         const searchState: CatanSearchState = { game: G, context };
@@ -94,23 +93,16 @@ export class CatanMCTSBot {
         });
 
         if (!result.action) {
-            return undefined;
+            return null;
         }
 
-        const selectedAction = result.action;
-
         return {
-            action: {
-                type: 'MAKE_MOVE' as const,
-                payload: {
-                    type: selectedAction.move,
-                    args: selectedAction.args,
-                    playerID,
-                } as MakeMoveAction['payload'],
+            action: result.action,
+            metadata: {
+                message: `${this.profile.name} (${playerID})`,
+                iterations: result.iterations,
+                rootVisits: result.rootVisits,
             },
-            metadata: { message: `${this.profile.name} (${playerID})` },
-            iterations: result.iterations,
-            rootVisits: result.rootVisits,
         };
     }
 }
