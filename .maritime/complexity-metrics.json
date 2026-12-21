@@ -1113,18 +1113,26 @@
   },
   "src/pages/SetupPage.tsx": {
     "complexity": 6,
-    "loc": 275,
-    "instability": 0.9,
+    "loc": 301,
+    "instability": 0.89,
     "fanIn": 1,
-    "fanOut": 9,
+    "fanOut": 8,
     "scanned": true
   },
   "src/pages/BotPresetModal.tsx": {
-    "complexity": 4,
-    "loc": 154,
+    "complexity": 3,
+    "loc": 100,
     "instability": 0.75,
     "fanIn": 1,
     "fanOut": 3,
+    "scanned": true
+  },
+  "src/features/shared/components/ModalDialog.tsx": {
+    "complexity": 5,
+    "loc": 124,
+    "instability": 0.67,
+    "fanIn": 1,
+    "fanOut": 2,
     "scanned": true
   },
   "src/game/analysis/index.ts": {

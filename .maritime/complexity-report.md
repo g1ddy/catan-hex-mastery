@@ -10,19 +10,19 @@
 | `src/features/coach` | 11 | 4 ($C_a$) | 10 ($C_e$) | **0.714** |
 | `src/features/game` | 7 | 1 ($C_a$) | 19 ($C_e$) | **0.95** |
 | `src/features/hud` | 18 | 3 ($C_a$) | 12 ($C_e$) | **0.8** |
-| `src/features/shared` | 8 | 27 ($C_a$) | 1 ($C_e$) | **0.036** |
+| `src/features/shared` | 9 | 28 ($C_a$) | 1 ($C_e$) | **0.034** |
 | `src/game` | 60 | 53 ($C_a$) | 1 ($C_e$) | **0.019** |
 | `src/pages` | 3 | 1 ($C_a$) | 5 ($C_e$) | **0.833** |
-| `src/styles` | 3 | 3 ($C_a$) | 0 ($C_e$) | **0** |
+| `src/styles` | 2 | 2 ($C_a$) | 0 ($C_e$) | **0** |
 
 
 **Last Updated:** 2026-12-21
 
-### 🏥 Repository Health Score: **89.0 / 100**
+### 🏥 Repository Health Score: **88.0 / 100**
 
 *   **Formula**: 100 - Penalties for Files exceeding thresholds (LOC > 300, Complexity > 10, Fan-Out > 15).
-*   **Total Graph Files**: 144
-*   **Measured Files**: 144
+*   **Total Graph Files**: 145
+*   **Measured Files**: 145
 *   **Unmeasured Files**: 0
 
 ### 🔥 Top 10 High-Complexity Files (Compound Score)
@@ -37,8 +37,8 @@ _Score = (LOC/10) + (Complexity*2) + (FanOut*2) + (Instability*20)_
 | `src/features/board/components/HexEdges.tsx` | **78.5** | 140 | 11 | 12 | 0.92 |
 | `src/features/game/GameLayout.tsx` | **77.5** | 210 | 7 | 12 | 0.92 |
 | `src/bots/logic/OptimalMoveFilter.ts` | **77.4** | 236 | 10 | 8 | 0.89 |
+| `src/pages/SetupPage.tsx` | **75.9** | 301 | 6 | 8 | 0.89 |
 | `src/game/analysis/coach.ts` | **75.5** | 209 | 11 | 12 | 0.43 |
-| `src/pages/SetupPage.tsx` | **75.5** | 275 | 6 | 9 | 0.9 |
 | `src/game/analysis/probability.ts` | **72.1** | 188 | 16 | 4 | 0.67 |
 
 ### 🧠 Top 10 Logic-Heavy Files (Cyclomatic Complexity)

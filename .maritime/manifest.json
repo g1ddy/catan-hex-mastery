@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "toolVersion": "0.1.0-beta.9",
-  "generatedAt": "2026-12-21T07:18:41.500Z",
+  "generatedAt": "2026-12-21T07:48:05.426Z",
   "sourceRoots": [
     "src"
   ],
@@ -11,9 +11,9 @@
     "report": "complexity-report.md"
   },
   "summary": {
-    "totalFiles": 144,
-    "healthScore": 89,
-    "scannedCount": 144,
+    "totalFiles": 145,
+    "healthScore": 88,
+    "scannedCount": 145,
     "skippedCount": 0,
     "architecture": {
       "namespaces": [
@@ -68,10 +68,10 @@
         },
         {
           "folder": "src/features/shared",
-          "moduleCount": 8,
-          "afferentCoupling": 27,
+          "moduleCount": 9,
+          "afferentCoupling": 28,
           "efferentCoupling": 1,
-          "instability": 0.036
+          "instability": 0.034
         },
         {
           "folder": "src/game",
@@ -89,8 +89,8 @@
         },
         {
           "folder": "src/styles",
-          "moduleCount": 3,
-          "afferentCoupling": 3,
+          "moduleCount": 2,
+          "afferentCoupling": 2,
           "efferentCoupling": 0,
           "instability": 0
         }
