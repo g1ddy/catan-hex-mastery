@@ -3,17 +3,16 @@
  */
 import { Client, Local } from '../adapters/runtime/boardgame';
 import { CatanGame } from '../game/Game';
-import { CatanMCTSRuntimeAdapter } from './CatanMCTSBot';
-import { MonteCatanoRuntimeAdapter } from '../adapters/runtime/MonteCatanoBot';
+import { BalancedMCTSBot, AggressiveMCTSBot } from '../adapters/runtime/CatanMCTSBot';
 
-describe('MonteCatanoBot vs CatanMCTSBot Simulation', () => {
-    it('runs bounded seeded matches between MonteCatanoBot and CatanMCTSBot', async () => {
+describe('Converged MCTS Counterpart Simulation', () => {
+    it('runs bounded seeded matches between Balanced (MCTS) and Aggressive (MCTS)', async () => {
         const TOTAL_MATCHES = 2;
         const MAX_STEPS_PER_MATCH = 30;
         const BOT_BUDGET = { iterations: 8, playoutDepth: 4 };
 
-        let monteCatanoWins = 0;
-        let originalMCTSWins = 0;
+        let balancedWins = 0;
+        let aggressiveWins = 0;
         let draws = 0;
         let totalSteps = 0;
 
@@ -38,13 +37,13 @@ describe('MonteCatanoBot vs CatanMCTSBot Simulation', () => {
             client1.start();
 
             // Alternate starting positions to be fair
-            const p0IsMonte = match % 2 === 0;
-            const monteCatanoId = p0IsMonte ? '0' : '1';
-            const originalMCTSId = p0IsMonte ? '1' : '0';
+            const p0IsBalanced = match % 2 === 0;
+            const balancedId = p0IsBalanced ? '0' : '1';
+            const aggressiveId = p0IsBalanced ? '1' : '0';
 
             const bots = {
-                [monteCatanoId]: new MonteCatanoRuntimeAdapter({ ...BOT_BUDGET, seed: `monte-${match}` }),
-                [originalMCTSId]: new CatanMCTSRuntimeAdapter({ ...BOT_BUDGET, seed: `mcts-${match}` }),
+                [balancedId]: new BalancedMCTSBot({ ...BOT_BUDGET, seed: `balanced-mcts-${match}` }),
+                [aggressiveId]: new AggressiveMCTSBot({ ...BOT_BUDGET, seed: `aggressive-mcts-${match}` }),
             };
 
             let steps = 0;
@@ -87,10 +86,10 @@ describe('MonteCatanoBot vs CatanMCTSBot Simulation', () => {
             const finalState = getState();
             if (finalState?.ctx.gameover) {
                 const winnerId = finalState.ctx.gameover.winner;
-                if (winnerId === monteCatanoId) {
-                    monteCatanoWins++;
-                } else if (winnerId === originalMCTSId) {
-                    originalMCTSWins++;
+                if (winnerId === balancedId) {
+                    balancedWins++;
+                } else if (winnerId === aggressiveId) {
+                    aggressiveWins++;
                 } else {
                     draws++;
                 }
@@ -102,7 +101,7 @@ describe('MonteCatanoBot vs CatanMCTSBot Simulation', () => {
             client1.stop();
         }
 
-        expect(monteCatanoWins + originalMCTSWins + draws).toBe(TOTAL_MATCHES);
+        expect(balancedWins + aggressiveWins + draws).toBe(TOTAL_MATCHES);
         expect(totalSteps).toBeGreaterThan(0);
     }, 30000);
 });

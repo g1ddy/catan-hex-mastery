@@ -69,9 +69,9 @@ module.exports = {
     {
       name: 'botcoach-runtime-adapter-dependency',
       severity: 'error',
-      from: { path: '^src/bots/(BotCoach\\.ts|logic/)' },
+      from: { path: '^src/bots/(BotCoach\\.ts|CatanMCTSBot\\.ts|logic/|profiles/)' },
       to: { path: '^src/adapters/runtime' },
-      comment: 'BotCoach and its search/filter logic must consume Catan-owned contracts rather than boardgame.io runtime adapters.',
+      comment: 'Framework-neutral bots, profiles, and BotCoach logic must consume Catan-owned contracts rather than boardgame.io runtime adapters.',
     },
     /* 0. Core Layer (Bottom) cannot import from higher layers */
     {
