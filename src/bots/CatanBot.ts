@@ -1,41 +1,58 @@
-import { Bot, Ctx } from '../adapters/runtime/boardgame';
-import { toGameContext } from '../adapters/runtime/boardgameMoves';
-import { GameState, GameAction, BotMove, MakeMoveAction } from '../game/core/types';
+import type { BotMove, GameAction, GameContext, GameState } from '../game/core/types';
 import { Coach } from '../game/analysis/coach';
+import { enumerate as enumerateLegalMoves } from '../game/rules/enumerator';
+import { SeededSearchRandom } from '../game/ai/search/SearchRandom';
 import { BotCoach } from './BotCoach';
-import { BotProfile, BALANCED_PROFILE } from './profiles/BotProfile';
+import { ActionUtils } from './utils/ActionUtils';
+import { BALANCED_PROFILE, type BotProfile } from './profiles/BotProfile';
+import type { BotConfig, BotDecision, BotTurnInput, CatanPlayerBot } from './CatanPlayerBot';
 
 const DEFAULT_GREED_FACTOR = 0.6;
 
-export type CatanBotConfig = {
-    enumerate: (G: GameState, ctx: Ctx, playerID: string) => GameAction[];
-    seed?: string | number;
-};
+export type BotMoveEnumerator = (G: GameState, ctx: GameContext, playerID: string) => GameAction[];
 
-export class CatanBot extends Bot {
-    protected profile: BotProfile;
+export interface CatanBotConfig extends BotConfig {
+    readonly enumerate?: BotMoveEnumerator;
+}
 
-    constructor(config: CatanBotConfig = { enumerate: () => [] }, profile: BotProfile = BALANCED_PROFILE) {
-        // boardgame.io owns this runtime-facing enumerator contract. Keep it intact here and
-        // translate the lifecycle context only after the runtime has selected the bot to play.
-        super(config);
+function toBotMove(action: GameAction): BotMove {
+    if ('payload' in action) {
+        return {
+            move: action.payload.type,
+            args: action.payload.args,
+        } as BotMove;
+    }
+    return action;
+}
+
+export class CatanBot implements CatanPlayerBot {
+    public readonly name: string;
+    protected readonly profile: BotProfile;
+    private readonly enumerateMoves: BotMoveEnumerator;
+    private readonly randomNext: () => number;
+
+    constructor(config: CatanBotConfig = {}, profile: BotProfile = BALANCED_PROFILE) {
         this.profile = profile;
+        this.name = profile.name;
+        this.enumerateMoves = config.enumerate ?? enumerateLegalMoves;
+        if (config.seed !== undefined) {
+            const seeded = new SeededSearchRandom(config.seed);
+            this.randomNext = () => seeded.next();
+        } else {
+            this.randomNext = () => Math.random();
+        }
     }
 
     /**
      * Selects an index from the list using a geometric distribution.
      * Favors lower indices (better moves).
-     * @param count Number of candidates
-     * @param p Probability to pick the current index (0 < p <= 1). Higher p = more greedy.
      */
     private pickWeightedIndex(count: number, p = DEFAULT_GREED_FACTOR): number {
         if (count <= 1) return 0;
 
         let index = 0;
-        // Keep flipping a coin. If heads (prob p), pick current. If tails, move to next.
-        // Stop at last element.
         while (index < count - 1) {
-            if (this.random() < p) {
+            if (this.randomNext() < p) {
                 return index;
             }
             index++;
@@ -43,68 +60,37 @@ export class CatanBot extends Bot {
         return index;
     }
 
-    async play(state: { G: GameState; ctx: Ctx }, playerID: string): Promise<any> {
-        const { G } = state;
-        const ctx = toGameContext(state.ctx);
-
-        // 0. Safety: Never attempt a move if it's not our turn
-        // This prevents console spam and unauthorized move attempts.
-        if (playerID !== ctx.currentPlayer) {
-            return;
+    chooseMove({ G, ctx, playerID }: BotTurnInput): BotDecision | null {
+        if (ctx.gameover || playerID !== ctx.currentPlayer) {
+            return null;
         }
 
-        // 1. Ask the runtime enumerator with the raw runtime context exactly once.
-        // CatanGame.ai.enumerate owns the conversion into GameContext for domain rules.
-        const allMoves = this.enumerate(G, state.ctx, playerID) as GameAction[];
-
+        const allMoves = this.enumerateMoves(G, ctx, playerID);
         if (!allMoves || allMoves.length === 0) {
-            return;
+            return null;
         }
 
-        // 2. Use BotCoach to filter/rank these moves using only the Catan-owned context.
         const coach = new Coach(G);
-        const botCoach = new BotCoach(G, coach, this.profile);
-        // Note: filterOptimalMoves returns a sorted list where index 0 is best
+        const botCoach = new BotCoach(G, coach, this.profile, {}, this.randomNext);
         const bestMoves = botCoach.filterOptimalMoves(allMoves, playerID, ctx);
-
-        // If it's our turn but filterOptimalMoves returns nothing (which shouldn't happen if allMoves is non-empty),
-        // we fallback to allMoves to avoid the bot getting stuck, but this is a secondary safety.
         const candidates = bestMoves.length > 0 ? bestMoves : allMoves;
 
-        // 3. Pick weighted randomly from the candidates (favoring top ranks)
         const selectedIndex = this.pickWeightedIndex(candidates.length, DEFAULT_GREED_FACTOR);
+        // eslint-disable-next-line security/detect-object-injection
         const selectedMove = candidates[selectedIndex];
-
         if (!selectedMove) {
-            console.warn(`CatanBot (${playerID}): No move selected from ${candidates.length} candidates during stage '${ctx.stagesByPlayer?.[playerID]}'.`);
-            return;
+            return null;
         }
 
-        // 4. Construct proper MAKE_MOVE action
-        let actionPayload: MakeMoveAction['payload'];
-
-        if ('type' in selectedMove && selectedMove.type === 'MAKE_MOVE') {
-             // It's already a Redux action
-             // Explicit cast to satisfy strict union matching against potential generic widening
-             actionPayload = selectedMove.payload as MakeMoveAction['payload'];
-        } else {
-             // It's a BotMove
-             const move = selectedMove as BotMove;
-             // TypeScript can't easily infer that { type: K, args: Args[K] } matches the union when K is generic/dynamic
-             // so we cast to 'any' before casting to the final union type to bypass the "not assignable" error.
-             actionPayload = {
-                 type: move.move,
-                 args: move.args,
-                 playerID
-             } as any as MakeMoveAction['payload'];
+        // Normalize into a Catan domain BotMove without transport envelopes
+        const normalizedAction = toBotMove(selectedMove);
+        if (!ActionUtils.getMoveName(normalizedAction)) {
+            return null;
         }
 
         return {
-            action: {
-                type: 'MAKE_MOVE' as const,
-                payload: actionPayload
-            },
-            metadata: { message: `CatanBot (${this.profile.name})` }
+            action: normalizedAction,
+            metadata: { message: `CatanBot (${this.profile.name})` },
         };
     }
 }

@@ -22,12 +22,13 @@ export class BotCoach {
         G: GameState,
         coach: Coach,
         profile: BotProfile = BALANCED_PROFILE,
-        config: BotCoachConfig = {}
+        config: BotCoachConfig = {},
+        randomFn?: () => number
     ) {
         this.G = G;
         this.config = config;
         const scorer = new MoveScorer();
-        this.filter = new OptimalMoveFilter(G, coach, profile, scorer);
+        this.filter = new OptimalMoveFilter(G, coach, profile, scorer, randomFn);
     }
 
     /**

@@ -51,7 +51,7 @@ module.exports = {
       name: 'framework-import-outside-adapters',
       severity: 'error',
       from: {
-        path: '^(src/game/(core|rules|geometry|ai|analysis)|src/features|src/bots)',
+        path: '^(src/game/(core|rules|geometry|ai|analysis)|src/features|src/bots|src/pages)',
       },
       to: {
         dependencyTypes: ['npm'],
@@ -67,11 +67,14 @@ module.exports = {
       comment: 'Runtime adapters depend on Catan domain contracts; domain code must never depend on adapters.',
     },
     {
-      name: 'botcoach-runtime-adapter-dependency',
+      name: 'bots-and-pages-runtime-adapter-dependency',
       severity: 'error',
-      from: { path: '^src/bots/(BotCoach\\.ts|CatanMCTSBot\\.ts|logic/|profiles/)' },
+      from: {
+        path: '^(src/bots|src/pages)',
+        pathNot: '\\.(test|spec)\\.tsx?$',
+      },
       to: { path: '^src/adapters/runtime' },
-      comment: 'Framework-neutral bots, profiles, and BotCoach logic must consume Catan-owned contracts rather than boardgame.io runtime adapters.',
+      comment: 'Bots and page modules must consume Catan-owned contracts rather than boardgame.io runtime adapters.',
     },
     /* 0. Core Layer (Bottom) cannot import from higher layers */
     {

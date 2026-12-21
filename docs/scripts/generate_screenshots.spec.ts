@@ -11,6 +11,39 @@ const TARGET_BUTTON_NAME = '2 Players vs 1 Bot';
 
 test.describe('Documentation Screenshots', () => {
 
+  test('generate setup-landing.png', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('./');
+
+    await expect(page.getByRole('heading', { name: 'Hex Mastery' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Change Preset' })).toBeVisible();
+
+    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-landing.png'), animations: 'disabled' });
+  });
+
+  test('generate setup-preset-modal.png', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('./');
+
+    await page.getByRole('button', { name: 'Change Preset' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Bot Pool Preset' });
+    await expect(dialog).toBeVisible();
+    await dialog.getByLabel('Deep (MCTS)').check();
+    await expect(dialog).toContainText('Balanced (MCTS)');
+
+    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-preset-modal.png'), animations: 'disabled' });
+  });
+
+  test('generate setup-landing-mobile.png', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('./');
+
+    await expect(page.getByRole('heading', { name: 'Hex Mastery' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Change Preset' })).toBeVisible();
+
+    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-landing-mobile.png'), animations: 'disabled' });
+  });
+
   test('generate hero-board-desktop.png', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');

@@ -4,8 +4,9 @@ import { Local } from 'boardgame.io/multiplayer';
 import { Ctx, DefaultPluginAPIs } from 'boardgame.io';
 import { CatanGame } from './game/Game';
 import { BoardgameView } from './adapters/runtime/BoardgameView';
+import { toBoardgameBotsMap } from './adapters/runtime/boardgameBotAdapter';
 import { CatanBot } from './bots/CatanBot';
-import { Bot } from 'boardgame.io/ai';
+import type { CatanBotFactory } from './bots/CatanPlayerBot';
 
 interface GameClientProps {
   numPlayers: number;
@@ -18,7 +19,7 @@ interface GameClientProps {
 
   // Optional configuration for bots in 'local' mode
   // If provided, these specific bots are assigned to seats.
-  bots?: Record<string, typeof Bot>;
+  bots?: Record<string, CatanBotFactory>;
 
   // Data passed to Game.setup
   setupData?: { botNames?: Record<string, string> };
@@ -41,11 +42,12 @@ export function GameClient(props: GameClientProps) {
     }
 
     // 2. Local Multiplayer (Standard / AutoPlay / VsBot)
-    // - If `bots` prop is provided, use it.
-    // - Otherwise, just use standard Local backend with a default bot available (Pass & Play support).
-    const multiplayerConfig = bots
-        ? Local({ bots })
-        : Local({ bots: { 'random': CatanBot } });
+    // - If `bots` prop is provided, adapt it at the runtime boundary.
+    // - Otherwise, use standard Local backend with a default CatanBot (Pass & Play support).
+    const adaptedBots = bots
+        ? toBoardgameBotsMap(bots)
+        : toBoardgameBotsMap({ random: (config) => new CatanBot(config) });
+    const multiplayerConfig = Local({ bots: adaptedBots });
 
     return {
         debug: import.meta.env.DEV ? { collapseOnLoad: true } : false,

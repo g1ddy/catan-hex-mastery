@@ -7,8 +7,9 @@ import {
   DEFAULT_BOT_PRESET,
   isBotPresetId,
   selectBotsForPreset,
+  type BotPoolEntry,
 } from '../bots/botCycle';
-import { Bot } from '../adapters/runtime/boardgame';
+import type { CatanBotFactory } from '../bots/CatanPlayerBot';
 
 export { BOT_CYCLE };
 
@@ -22,7 +23,7 @@ function resolveSeatBotConfigs(
   locationSearch: string,
   stateBotPreset: unknown,
   numBots: number
-): Array<{ class: typeof Bot; name: string }> {
+): BotPoolEntry[] {
   const scenarioKey = getQueryParam(locationSearch, 'bot_scenario');
   if (scenarioKey && Object.prototype.hasOwnProperty.call(BOT_SCENARIOS, scenarioKey)) {
     // eslint-disable-next-line security/detect-object-injection
@@ -75,14 +76,14 @@ export function GamePage() {
       return { bots: undefined, botNames: undefined };
     }
 
-    const botsResult: Record<string, typeof Bot> = {};
+    const botsResult: Record<string, CatanBotFactory> = {};
     const botNamesResult: Record<string, string> = {};
     const startBotIndex = numPlayers - numBots;
     const selectedConfigs = resolveSeatBotConfigs(location.search, stateBotPreset, numBots);
 
     selectedConfigs.forEach((botConfig, botTypeIndex) => {
       const seatKey = (startBotIndex + botTypeIndex).toString();
-      botsResult[seatKey] = botConfig.class;
+      botsResult[seatKey] = botConfig.createBot;
       botNamesResult[seatKey] = botConfig.name;
     });
 

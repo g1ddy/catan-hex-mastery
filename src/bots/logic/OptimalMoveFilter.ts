@@ -19,12 +19,20 @@ export class OptimalMoveFilter {
     private coach: Coach;
     private profile: BotProfile;
     private scorer: MoveScorer;
+    private randomFn: () => number;
 
-    constructor(G: GameState, coach: Coach, profile: BotProfile, scorer: MoveScorer) {
+    constructor(
+        G: GameState,
+        coach: Coach,
+        profile: BotProfile,
+        scorer: MoveScorer,
+        randomFn: () => number = Math.random
+    ) {
         this.G = G;
         this.coach = coach;
         this.profile = profile;
         this.scorer = scorer;
+        this.randomFn = randomFn;
     }
 
     /**
@@ -76,7 +84,7 @@ export class OptimalMoveFilter {
         // Shuffle candidates if profile requests randomization to break ties
         if (this.profile.randomize) {
             for (let i = specificMoves.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
+                const j = Math.floor(this.randomFn() * (i + 1));
                 // eslint-disable-next-line security/detect-object-injection
                 [specificMoves[i], specificMoves[j]] = [specificMoves[j], specificMoves[i]];
             }
@@ -150,7 +158,7 @@ export class OptimalMoveFilter {
 
         if (allAreRoads && this.profile.randomize) {
             for (let i = topMoves.length - 1; i > 0; i--) {
-                 const j = Math.floor(Math.random() * (i + 1));
+                 const j = Math.floor(this.randomFn() * (i + 1));
                  // eslint-disable-next-line security/detect-object-injection
                  [topMoves[i], topMoves[j]] = [topMoves[j], topMoves[i]];
              }

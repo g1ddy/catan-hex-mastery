@@ -8,6 +8,18 @@
   }
 }
 
+/* Native <dialog> modal scroll containment & backdrop */
+dialog.modal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.modal-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+}
+
 /* Disable tap highlight on interactive SVG elements */
 svg g, svg circle, svg rect, svg polygon {
   -webkit-tap-highlight-color: transparent;
