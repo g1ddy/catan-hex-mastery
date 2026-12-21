@@ -70,20 +70,57 @@ export class CatanEvaluator implements SearchEvaluator<CatanSearchState> {
     if (normalized.opponentPressure !== undefined && normalized.productionAdvantage === undefined) normalized.productionAdvantage = normalized.opponentPressure;
     const combined = { ...DEFAULT_CATAN_EVALUATOR_WEIGHTS, ...normalized }; validateEvaluatorWeights(combined); this.weights = combined;
   }
+  private scoreEconomy(playerID: string, players: readonly string[], pipsByPlayer: Record<string, Record<string, number>>): number {
+    const w = this.weights;
+    const pips = pipsByPlayer[playerID] || {};
+    let total = 0;
+    if (w.productionPips > 0) total += evaluateProductionPips(pips) * w.productionPips;
+    if (w.resourceDiversity > 0) total += evaluateResourceDiversity(pips) * w.resourceDiversity;
+    if (w.synergyOreWheat > 0 || w.synergyWoodBrick > 0) {
+      const synergy = evaluateResourceSynergy(pips);
+      total += synergy.oreWheat * w.synergyOreWheat + synergy.woodBrick * w.synergyWoodBrick;
+    }
+    if (w.productionAdvantage > 0) total += evaluateProductionAdvantage(playerID, players, pipsByPlayer) * w.productionAdvantage;
+    return total;
+  }
+
+  private scoreBoardPresence(state: CatanSearchState, playerID: string): number {
+    const w = this.weights;
+    let total = w.victoryPoints > 0 ? evaluateVictoryPoints(state, playerID) * w.victoryPoints : 0;
+    if (w.cities > 0 || w.settlements > 0) {
+      const structures = evaluateStructures(state, playerID);
+      total += structures.cityCount * w.cities + structures.settlementCount * w.settlements;
+    }
+    if (w.roadLength > 0) total += evaluateRoadExpansion(state, playerID) * w.roadLength;
+    if (w.settlementSpots > 0) total += evaluateSettlementOpportunities(state, playerID) * w.settlementSpots;
+    if (w.ports > 0) total += evaluatePortAccess(state, playerID) * w.ports;
+    return total;
+  }
+
+  private needsPipCalculation(): boolean {
+    const w = this.weights;
+    return w.productionPips > 0 || w.resourceDiversity > 0 || w.synergyOreWheat > 0 || w.synergyWoodBrick > 0 || w.productionAdvantage > 0;
+  }
+
+  private evaluateTerminal<A>(game: SearchGame<CatanSearchState, A>, state: CatanSearchState, players: readonly string[]): SearchUtility {
+    const utility: Record<string, number> = Object.create(null);
+    const terminal = game.getTerminalResult(state);
+    for (const player of players) {
+      utility[player] = terminal?.kind === 'winner' ? (terminal.winnerId === player ? 1 : 0) : 0.5;
+    }
+    return utility;
+  }
+
   public evaluate<A>(game: SearchGame<CatanSearchState, A>, state: CatanSearchState, isTerminal: boolean): SearchUtility {
-    const players = game.getPlayers(state); const utility: Record<string, number> = Object.create(null);
-    if (isTerminal) { const terminal = game.getTerminalResult(state); for (const player of players) utility[player] = terminal?.kind === 'winner' ? (terminal.winnerId === player ? 1 : 0) : 0.5; return utility; }
-    const pipsByPlayer = calculatePlayerPotentialPips(state.game);
+    const players = game.getPlayers(state);
+    if (isTerminal) return this.evaluateTerminal(game, state, players);
+    const utility: Record<string, number> = Object.create(null);
+    const pipsByPlayer = this.needsPipCalculation() ? calculatePlayerPotentialPips(state.game) : {};
     for (const playerID of players) {
       if (!isValidPlayer(playerID, state.game) || !state.game.players[playerID]) { utility[playerID] = 0; continue; }
-      const pips = pipsByPlayer[playerID] || {}; const synergy = evaluateResourceSynergy(pips); const structures = evaluateStructures(state, playerID);
-      let raw = evaluateVictoryPoints(state, playerID) * this.weights.victoryPoints;
-      raw += evaluateProductionPips(pips) * this.weights.productionPips + evaluateResourceDiversity(pips) * this.weights.resourceDiversity;
-      raw += synergy.oreWheat * this.weights.synergyOreWheat + synergy.woodBrick * this.weights.synergyWoodBrick;
-      raw += structures.cityCount * this.weights.cities + structures.settlementCount * this.weights.settlements;
-      raw += evaluateRoadExpansion(state, playerID) * this.weights.roadLength + evaluateSettlementOpportunities(state, playerID) * this.weights.settlementSpots;
-      raw += evaluatePortAccess(state, playerID) * this.weights.ports + evaluateProductionAdvantage(playerID, players, pipsByPlayer) * this.weights.productionAdvantage;
-      const normalized = 0.01 + 0.97 / (1 + Math.exp(-raw / 40)); utility[playerID] = Math.round(Math.min(0.98, Math.max(0.01, normalized)) * 10000) / 10000;
+      const raw = this.scoreBoardPresence(state, playerID) + this.scoreEconomy(playerID, players, pipsByPlayer);
+      const normalized = 0.01 + 0.97 / (1 + Math.exp(-raw / 40));
+      utility[playerID] = Math.round(Math.min(0.98, Math.max(0.01, normalized)) * 10000) / 10000;
     }
     return utility;
   }

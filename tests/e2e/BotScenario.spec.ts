@@ -23,4 +23,15 @@ test.describe('Bot Scenario Propagation', () => {
         await expect(page.locator('body')).toContainText('P2: Aggressive Bot');
         await expect(page.locator('body')).toContainText('P3: Defensive Bot');
     });
+
+    test('allows selecting Deep (MCTS) bot pool preset on setup page', async ({ page }) => {
+        await page.goto('/');
+
+        await page.getByLabel('Deep (MCTS)').check();
+        await page.getByRole('button', { name: '1 Player vs 2 Bots' }).click();
+
+        await expect(page).toHaveURL(/\/game\?bot_preset=deep/);
+        await expect(page.getByTestId('game-layout')).toBeVisible({ timeout: 10000 });
+        await expect(page.locator('body')).toContainText('(MCTS)');
+    });
 });

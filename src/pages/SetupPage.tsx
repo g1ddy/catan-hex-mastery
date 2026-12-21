@@ -1,6 +1,13 @@
+import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Tooltip } from 'react-tooltip';
 import { GAME_CONFIG } from '../game/core/config';
+import {
+    BOT_PRESET_LIST,
+    DEFAULT_BOT_PRESET,
+    isBotPresetId,
+    type BotPresetId,
+} from '../bots/botCycle';
 import 'react-tooltip/dist/react-tooltip.css';
 
 const LOCAL_MODE_WARNING = "3-4 Player modes are unavailable in Local Pass-and-Play.";
@@ -38,13 +45,26 @@ const generateLabel = (humans: number, bots: number) => {
     return `${pluralize(humans, 'Player')} vs ${pluralize(bots, 'Bot')}`;
 };
 
+const getInitialPreset = (search: string): BotPresetId => {
+    const param = new URLSearchParams(search).get('bot_preset');
+    return isBotPresetId(param) ? param : DEFAULT_BOT_PRESET;
+};
+
 export function SetupPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const initialSearch = location.search || window.location.search;
+  const [selectedPreset, setSelectedPreset] = useState<BotPresetId>(() => getInitialPreset(initialSearch));
 
   // Unified start handler
   const startGame = (numPlayers: number, mode: string, numBots: number = 0) => {
-    const search = location.search || window.location.search;
+    const params = new URLSearchParams(location.search || window.location.search);
+    if (!params.has('bot_scenario') && numBots > 0) {
+        params.set('bot_preset', selectedPreset);
+    }
+    const serialized = params.toString();
+    const search = serialized ? `?${serialized}` : '';
+
     navigate({
         pathname: '/game',
         search
@@ -53,6 +73,7 @@ export function SetupPage() {
             numPlayers,
             mode,
             numBots,
+            botPreset: selectedPreset,
             matchID: `${mode}-${Date.now()}`
         }
     });
@@ -99,6 +120,48 @@ export function SetupPage() {
               </p>
           </div>
         )}
+
+        <fieldset className="mb-8 border-0 p-0">
+            <legend className="text-xl mb-3 w-full text-center">Bot Pool Preset:</legend>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                {BOT_PRESET_LIST.map((preset) => {
+                    const inputId = `bot-preset-${preset.id}`;
+                    const descId = `bot-preset-desc-${preset.id}`;
+                    const isSelected = selectedPreset === preset.id;
+
+                    return (
+                        <label
+                            key={preset.id}
+                            htmlFor={inputId}
+                            className={`
+                                flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors
+                                focus-within:ring-2 focus-within:ring-teal-400 focus-within:ring-offset-2 focus-within:ring-offset-gray-900
+                                ${isSelected
+                                    ? 'bg-teal-950/70 border-teal-400 text-white'
+                                    : 'bg-slate-800/70 border-slate-600 text-slate-200 hover:border-slate-400'}
+                            `}
+                        >
+                            <input
+                                id={inputId}
+                                type="radio"
+                                name="bot-preset"
+                                value={preset.id}
+                                checked={isSelected}
+                                onChange={() => setSelectedPreset(preset.id)}
+                                aria-describedby={descId}
+                                className="mt-1 h-4 w-4 shrink-0 accent-teal-400"
+                            />
+                            <span className="flex flex-col">
+                                <span className="font-bold text-sm sm:text-base">{preset.label}</span>
+                                <span id={descId} className="text-xs text-slate-300 mt-0.5 leading-snug">
+                                    {preset.description}
+                                </span>
+                            </span>
+                        </label>
+                    );
+                })}
+            </div>
+        </fieldset>
 
         <p className="text-xl mb-4">Bot Scenarios:</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center w-full mb-8">

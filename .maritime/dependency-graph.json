@@ -153,6 +153,7 @@
         "src/features/game/hooks/useViewportDvh.ts",
         "src/features/game/hooks/useAutoResolveRoll.ts",
         "src/features/game/hooks/useGameScreenState.ts",
+        "src/pages/SetupPage.tsx",
         "src/main.tsx"
       ],
       "coreModule": false,
@@ -369,9 +370,8 @@
       "dependents": [
         "src/pages/GamePage.tsx",
         "src/bots/botCycle.ts",
-        "src/adapters/runtime/MonteCatanoBot.ts",
-        "src/bots/CatanBot.ts",
-        "src/bots/CatanMCTSBot.ts"
+        "src/adapters/runtime/CatanMCTSBot.ts",
+        "src/bots/CatanBot.ts"
       ],
       "orphan": false
     },
@@ -484,8 +484,8 @@
           "exoticallyRequired": false,
           "followable": true,
           "moduleSystem": "es6",
-          "module": "../adapters/runtime/MonteCatanoBot",
-          "resolved": "src/adapters/runtime/MonteCatanoBot.ts",
+          "module": "../adapters/runtime/CatanMCTSBot",
+          "resolved": "src/adapters/runtime/CatanMCTSBot.ts",
           "valid": true,
           "preCompilationOnly": false,
           "matchesDoNotFollow": false
@@ -538,24 +538,6 @@
           "exoticallyRequired": false,
           "followable": true,
           "moduleSystem": "es6",
-          "module": "./CatanMCTSBot",
-          "resolved": "src/bots/CatanMCTSBot.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
           "module": "./DefensiveBot",
           "resolved": "src/bots/DefensiveBot.ts",
           "valid": true,
@@ -582,12 +564,13 @@
         }
       ],
       "dependents": [
-        "src/pages/GamePage.tsx"
+        "src/pages/GamePage.tsx",
+        "src/pages/SetupPage.tsx"
       ],
       "orphan": false
     },
     {
-      "source": "src/adapters/runtime/MonteCatanoBot.ts",
+      "source": "src/adapters/runtime/CatanMCTSBot.ts",
       "valid": true,
       "dependencies": [
         {
@@ -602,8 +585,8 @@
           "exoticallyRequired": false,
           "followable": true,
           "moduleSystem": "es6",
-          "module": "../../bots/MonteCatanoBot",
-          "resolved": "src/bots/MonteCatanoBot.ts",
+          "module": "../../bots/CatanMCTSBot",
+          "resolved": "src/bots/CatanMCTSBot.ts",
           "valid": true,
           "preCompilationOnly": false,
           "matchesDoNotFollow": false
@@ -614,6 +597,25 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "local",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "../../bots/profiles/MctsBotProfile",
+          "resolved": "src/bots/profiles/MctsBotProfile.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
             "import",
             "pre-compilation-only"
           ],
@@ -670,7 +672,7 @@
       "orphan": false
     },
     {
-      "source": "src/bots/MonteCatanoBot.ts",
+      "source": "src/bots/CatanMCTSBot.ts",
       "valid": true,
       "dependencies": [
         {
@@ -685,8 +687,8 @@
           "exoticallyRequired": false,
           "followable": true,
           "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanEvaluator",
-          "resolved": "src/game/ai/catan/CatanEvaluator.ts",
+          "module": "../game/ai/catan",
+          "resolved": "src/game/ai/catan/index.ts",
           "valid": true,
           "preCompilationOnly": false,
           "matchesDoNotFollow": false
@@ -703,8 +705,8 @@
           "exoticallyRequired": false,
           "followable": true,
           "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanRolloutPolicy",
-          "resolved": "src/game/ai/catan/CatanRolloutPolicy.ts",
+          "module": "../game/ai/search",
+          "resolved": "src/game/ai/search/index.ts",
           "valid": true,
           "preCompilationOnly": false,
           "matchesDoNotFollow": false
@@ -716,99 +718,6 @@
           "dependencyTypes": [
             "local",
             "type-only",
-            "import",
-            "pre-compilation-only"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanSearchAction",
-          "resolved": "src/game/ai/catan/CatanSearchAction.ts",
-          "valid": true,
-          "preCompilationOnly": true,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanSearchGame",
-          "resolved": "src/game/ai/catan/CatanSearchGame.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "type-only",
-            "import",
-            "pre-compilation-only"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanSearchState",
-          "resolved": "src/game/ai/catan/CatanSearchState.ts",
-          "valid": true,
-          "preCompilationOnly": true,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/search/MctsEngine",
-          "resolved": "src/game/ai/search/MctsEngine.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/search/UctSelectionPolicy",
-          "resolved": "src/game/ai/search/UctSelectionPolicy.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
             "import",
             "pre-compilation-only"
           ],
@@ -821,10 +730,129 @@
           "valid": true,
           "preCompilationOnly": true,
           "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./profiles/MctsBotProfile",
+          "resolved": "src/bots/profiles/MctsBotProfile.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
         }
       ],
       "dependents": [
-        "src/adapters/runtime/MonteCatanoBot.ts"
+        "src/adapters/runtime/CatanMCTSBot.ts"
+      ],
+      "orphan": false
+    },
+    {
+      "source": "src/game/ai/catan/index.ts",
+      "valid": true,
+      "dependencies": [
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./CatanEvaluator",
+          "resolved": "src/game/ai/catan/CatanEvaluator.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./CatanRolloutPolicy",
+          "resolved": "src/game/ai/catan/CatanRolloutPolicy.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./CatanSearchAction",
+          "resolved": "src/game/ai/catan/CatanSearchAction.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./CatanSearchGame",
+          "resolved": "src/game/ai/catan/CatanSearchGame.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./CatanSearchState",
+          "resolved": "src/game/ai/catan/CatanSearchState.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        }
+      ],
+      "dependents": [
+        "src/bots/CatanMCTSBot.ts",
+        "src/bots/logic/BotCoachSearch.ts"
       ],
       "orphan": false
     },
@@ -984,10 +1012,9 @@
         }
       ],
       "dependents": [
-        "src/bots/MonteCatanoBot.ts",
-        "src/game/ai/catan/CatanRolloutPolicy.ts",
         "src/game/ai/catan/index.ts",
-        "src/bots/CatanMCTSBot.ts"
+        "src/game/ai/catan/CatanRolloutPolicy.ts",
+        "src/bots/profiles/MctsBotProfile.ts"
       ],
       "orphan": false
     },
@@ -1147,8 +1174,8 @@
         }
       ],
       "dependents": [
-        "src/adapters/runtime/MonteCatanoBot.ts",
-        "src/bots/MonteCatanoBot.ts",
+        "src/adapters/runtime/CatanMCTSBot.ts",
+        "src/bots/CatanMCTSBot.ts",
         "src/game/analysis/production.ts",
         "src/game/core/config.ts",
         "src/game/geometry/hexUtils.ts",
@@ -1189,7 +1216,6 @@
         "src/bots/utils/ActionUtils.ts",
         "src/bots/logic/MoveScorer.ts",
         "src/bots/logic/OptimalMoveFilter.ts",
-        "src/bots/CatanMCTSBot.ts",
         "src/adapters/runtime/BoardgameView.tsx",
         "src/features/game/GameScreen.tsx",
         "src/features/board/BoardLayer.tsx",
@@ -2145,9 +2171,9 @@
       "dependents": [
         "src/game/ai/catan/CatanEvaluator.ts",
         "src/game/ai/catan/CatanRolloutPolicy.ts",
+        "src/game/ai/search/index.ts",
         "src/game/ai/search/MctsEngine.ts",
-        "src/game/ai/search/UctSelectionPolicy.ts",
-        "src/game/ai/search/index.ts"
+        "src/game/ai/search/UctSelectionPolicy.ts"
       ],
       "orphan": false
     },
@@ -2178,9 +2204,9 @@
       ],
       "dependents": [
         "src/game/ai/search/MctsPolicies.ts",
+        "src/game/ai/search/index.ts",
         "src/game/ai/search/MctsEngine.ts",
-        "src/game/ai/search/UctSelectionPolicy.ts",
-        "src/game/ai/search/index.ts"
+        "src/game/ai/search/UctSelectionPolicy.ts"
       ],
       "orphan": false
     },
@@ -2215,9 +2241,9 @@
         "src/game/ai/search/MctsNode.ts",
         "src/game/ai/catan/CatanRolloutPolicy.ts",
         "src/game/ai/catan/CatanSearchGame.ts",
+        "src/game/ai/search/index.ts",
         "src/game/ai/search/MctsEngine.ts",
-        "src/game/ai/search/UctSelectionPolicy.ts",
-        "src/game/ai/search/index.ts"
+        "src/game/ai/search/UctSelectionPolicy.ts"
       ],
       "orphan": false
     },
@@ -2230,8 +2256,8 @@
         "src/game/ai/search/SearchGame.ts",
         "src/game/ai/catan/CatanRolloutPolicy.ts",
         "src/game/ai/catan/CatanSearchGame.ts",
-        "src/game/ai/search/MctsEngine.ts",
-        "src/game/ai/search/index.ts"
+        "src/game/ai/search/index.ts",
+        "src/game/ai/search/MctsEngine.ts"
       ],
       "orphan": false
     },
@@ -2241,8 +2267,8 @@
       "dependencies": [],
       "dependents": [
         "src/game/ai/search/MctsPolicies.ts",
-        "src/game/ai/search/MctsEngine.ts",
-        "src/game/ai/search/index.ts"
+        "src/game/ai/search/index.ts",
+        "src/game/ai/search/MctsEngine.ts"
       ],
       "orphan": false
     },
@@ -2272,12 +2298,10 @@
         }
       ],
       "dependents": [
-        "src/bots/MonteCatanoBot.ts",
+        "src/game/ai/catan/index.ts",
         "src/game/ai/catan/CatanEvaluator.ts",
         "src/game/ai/catan/CatanRolloutPolicy.ts",
-        "src/game/ai/catan/CatanSearchGame.ts",
-        "src/game/ai/catan/index.ts",
-        "src/bots/CatanMCTSBot.ts"
+        "src/game/ai/catan/CatanSearchGame.ts"
       ],
       "orphan": false
     },
@@ -2405,9 +2429,7 @@
         }
       ],
       "dependents": [
-        "src/bots/MonteCatanoBot.ts",
-        "src/game/ai/catan/index.ts",
-        "src/bots/CatanMCTSBot.ts"
+        "src/game/ai/catan/index.ts"
       ],
       "orphan": false
     },
@@ -2437,11 +2459,9 @@
         }
       ],
       "dependents": [
-        "src/bots/MonteCatanoBot.ts",
-        "src/game/ai/catan/CatanRolloutPolicy.ts",
-        "src/game/ai/catan/CatanSearchGame.ts",
         "src/game/ai/catan/index.ts",
-        "src/bots/CatanMCTSBot.ts"
+        "src/game/ai/catan/CatanRolloutPolicy.ts",
+        "src/game/ai/catan/CatanSearchGame.ts"
       ],
       "orphan": false
     },
@@ -2605,9 +2625,7 @@
         }
       ],
       "dependents": [
-        "src/bots/MonteCatanoBot.ts",
-        "src/game/ai/catan/index.ts",
-        "src/bots/CatanMCTSBot.ts"
+        "src/game/ai/catan/index.ts"
       ],
       "orphan": false
     },
@@ -4170,6 +4188,161 @@
       "orphan": false
     },
     {
+      "source": "src/game/ai/search/index.ts",
+      "valid": true,
+      "dependencies": [
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./MctsEngine",
+          "resolved": "src/game/ai/search/MctsEngine.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./MctsNode",
+          "resolved": "src/game/ai/search/MctsNode.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./MctsPolicies",
+          "resolved": "src/game/ai/search/MctsPolicies.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./SearchConfig",
+          "resolved": "src/game/ai/search/SearchConfig.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./SearchGame",
+          "resolved": "src/game/ai/search/SearchGame.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./SearchRandom",
+          "resolved": "src/game/ai/search/SearchRandom.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./SearchResult",
+          "resolved": "src/game/ai/search/SearchResult.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./UctSelectionPolicy",
+          "resolved": "src/game/ai/search/UctSelectionPolicy.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        }
+      ],
+      "dependents": [
+        "src/bots/CatanMCTSBot.ts",
+        "src/bots/logic/BotCoachSearch.ts"
+      ],
+      "orphan": false
+    },
+    {
       "source": "src/game/ai/search/MctsEngine.ts",
       "valid": true,
       "dependencies": [
@@ -4362,9 +4535,7 @@
         }
       ],
       "dependents": [
-        "src/bots/MonteCatanoBot.ts",
-        "src/game/ai/search/index.ts",
-        "src/bots/CatanMCTSBot.ts"
+        "src/game/ai/search/index.ts"
       ],
       "orphan": false
     },
@@ -4373,8 +4544,8 @@
       "valid": true,
       "dependencies": [],
       "dependents": [
-        "src/game/ai/search/MctsEngine.ts",
-        "src/game/ai/search/index.ts"
+        "src/game/ai/search/index.ts",
+        "src/game/ai/search/MctsEngine.ts"
       ],
       "orphan": false
     },
@@ -4444,9 +4615,38 @@
         }
       ],
       "dependents": [
-        "src/bots/MonteCatanoBot.ts",
-        "src/game/ai/search/MctsEngine.ts",
         "src/game/ai/search/index.ts",
+        "src/game/ai/search/MctsEngine.ts"
+      ],
+      "orphan": false
+    },
+    {
+      "source": "src/bots/profiles/MctsBotProfile.ts",
+      "valid": true,
+      "dependencies": [
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import",
+            "pre-compilation-only"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "../../game/ai/catan/CatanEvaluator",
+          "resolved": "src/game/ai/catan/CatanEvaluator.ts",
+          "valid": true,
+          "preCompilationOnly": true,
+          "matchesDoNotFollow": false
+        }
+      ],
+      "dependents": [
+        "src/adapters/runtime/CatanMCTSBot.ts",
         "src/bots/CatanMCTSBot.ts"
       ],
       "orphan": false
@@ -4515,9 +4715,8 @@
         }
       ],
       "dependents": [
-        "src/adapters/runtime/MonteCatanoBot.ts",
+        "src/adapters/runtime/CatanMCTSBot.ts",
         "src/bots/CatanBot.ts",
-        "src/bots/CatanMCTSBot.ts",
         "src/adapters/runtime/BoardgameView.tsx",
         "src/game/Game.ts"
       ],
@@ -5770,260 +5969,6 @@
       "orphan": false
     },
     {
-      "source": "src/game/ai/catan/index.ts",
-      "valid": true,
-      "dependencies": [
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./CatanEvaluator",
-          "resolved": "src/game/ai/catan/CatanEvaluator.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./CatanRolloutPolicy",
-          "resolved": "src/game/ai/catan/CatanRolloutPolicy.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./CatanSearchAction",
-          "resolved": "src/game/ai/catan/CatanSearchAction.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./CatanSearchGame",
-          "resolved": "src/game/ai/catan/CatanSearchGame.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./CatanSearchState",
-          "resolved": "src/game/ai/catan/CatanSearchState.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        }
-      ],
-      "dependents": [
-        "src/bots/logic/BotCoachSearch.ts"
-      ],
-      "orphan": false
-    },
-    {
-      "source": "src/game/ai/search/index.ts",
-      "valid": true,
-      "dependencies": [
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./MctsEngine",
-          "resolved": "src/game/ai/search/MctsEngine.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./MctsNode",
-          "resolved": "src/game/ai/search/MctsNode.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./MctsPolicies",
-          "resolved": "src/game/ai/search/MctsPolicies.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./SearchConfig",
-          "resolved": "src/game/ai/search/SearchConfig.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./SearchGame",
-          "resolved": "src/game/ai/search/SearchGame.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./SearchRandom",
-          "resolved": "src/game/ai/search/SearchRandom.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./SearchResult",
-          "resolved": "src/game/ai/search/SearchResult.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./UctSelectionPolicy",
-          "resolved": "src/game/ai/search/UctSelectionPolicy.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        }
-      ],
-      "dependents": [
-        "src/bots/logic/BotCoachSearch.ts"
-      ],
-      "orphan": false
-    },
-    {
       "source": "src/bots/utils/ActionUtils.ts",
       "valid": true,
       "dependencies": [
@@ -6372,201 +6317,6 @@
           "resolved": "src/bots/profiles/BotProfile.ts",
           "valid": true,
           "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        }
-      ],
-      "dependents": [
-        "src/bots/botCycle.ts"
-      ],
-      "orphan": false
-    },
-    {
-      "source": "src/bots/CatanMCTSBot.ts",
-      "valid": true,
-      "dependencies": [
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../adapters/runtime/boardgame",
-          "resolved": "src/adapters/runtime/boardgame.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../adapters/runtime/boardgameMoves",
-          "resolved": "src/adapters/runtime/boardgameMoves.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanEvaluator",
-          "resolved": "src/game/ai/catan/CatanEvaluator.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanRolloutPolicy",
-          "resolved": "src/game/ai/catan/CatanRolloutPolicy.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "type-only",
-            "import",
-            "pre-compilation-only"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanSearchAction",
-          "resolved": "src/game/ai/catan/CatanSearchAction.ts",
-          "valid": true,
-          "preCompilationOnly": true,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanSearchGame",
-          "resolved": "src/game/ai/catan/CatanSearchGame.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "type-only",
-            "import",
-            "pre-compilation-only"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/catan/CatanSearchState",
-          "resolved": "src/game/ai/catan/CatanSearchState.ts",
-          "valid": true,
-          "preCompilationOnly": true,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/search/MctsEngine",
-          "resolved": "src/game/ai/search/MctsEngine.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/ai/search/UctSelectionPolicy",
-          "resolved": "src/game/ai/search/UctSelectionPolicy.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "import",
-            "pre-compilation-only"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "../game/core/types",
-          "resolved": "src/game/core/types.ts",
-          "valid": true,
-          "preCompilationOnly": true,
           "matchesDoNotFollow": false
         }
       ],
@@ -12385,11 +12135,48 @@
           "exoticallyRequired": false,
           "followable": true,
           "moduleSystem": "es6",
+          "module": "../bots/botCycle",
+          "resolved": "src/bots/botCycle.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
           "module": "../game/core/config",
           "resolved": "src/game/core/config.ts",
           "valid": true,
           "preCompilationOnly": false,
           "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "npm",
+            "npm-dev",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": false,
+          "moduleSystem": "es6",
+          "module": "react",
+          "resolved": "node_modules/react/index.js",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": true
         },
         {
           "circular": false,
@@ -12703,7 +12490,7 @@
     "ignore": 0,
     "info": 0,
     "totalCruised": 160,
-    "totalDependenciesCruised": 569,
+    "totalDependenciesCruised": 558,
     "violations": [],
     "warn": 0,
     "optionsUsed": {
@@ -12783,12 +12570,12 @@
           "name": "botcoach-runtime-adapter-dependency",
           "severity": "error",
           "from": {
-            "path": "^src/bots/(BotCoach\\.ts|logic/)"
+            "path": "^src/bots/(BotCoach\\.ts|CatanMCTSBot\\.ts|logic/|profiles/)"
           },
           "to": {
             "path": "^src/adapters/runtime"
           },
-          "comment": "BotCoach and its search/filter logic must consume Catan-owned contracts rather than boardgame.io runtime adapters.",
+          "comment": "Framework-neutral bots, profiles, and BotCoach logic must consume Catan-owned contracts rather than boardgame.io runtime adapters.",
           "scope": "module"
         },
         {
@@ -12932,7 +12719,7 @@
       "version": "18.9.1",
       "nodeVersionSupported": "^22||^24||>=26",
       "nodeVersionFound": "v22.13.0",
-      "osVersionFound": "x64 linux@7.0.0-1020-azure",
+      "osVersionFound": "x64 linux@7.0.0-1018-aws",
       "transpilersFound": [
         {
           "name": "javascript",
