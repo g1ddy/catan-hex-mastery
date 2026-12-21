@@ -658,7 +658,7 @@
 <title>folder:src/pages&#45;&gt;folder:src/bots</title>
 <path fill="none" stroke="#000000" stroke-width="2" stroke-opacity="0.200000" d="M1576.46,-638.93C1572.48,-620.57 1560,-575.72 1530,-556 1505.43,-539.85 1311.25,-532.99 1230.76,-530.82"/>
 <polygon fill="#000000" fill-opacity="0.200000" stroke="#000000" stroke-width="2" stroke-opacity="0.200000" points="1230.76,-528.72 1224.71,-530.66 1230.65,-532.92 1230.76,-528.72"/>
-<text text-anchor="middle" x="1568" y="-581.8" font-family="Helvetica,sans-Serif" font-size="9.00">×3</text>
+<text text-anchor="middle" x="1568" y="-581.8" font-family="Helvetica,sans-Serif" font-size="9.00">×4</text>
 </g>
 <!-- folder:src/pages&#45;&gt;folder:src/game/core -->
 <g id="edge77" class="edge">

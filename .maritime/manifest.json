@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "toolVersion": "0.1.0-beta.9",
-  "generatedAt": "2026-12-21T06:49:42.652Z",
+  "generatedAt": "2026-12-21T07:18:41.500Z",
   "sourceRoots": [
     "src"
   ],
@@ -11,9 +11,9 @@
     "report": "complexity-report.md"
   },
   "summary": {
-    "totalFiles": 143,
+    "totalFiles": 144,
     "healthScore": 89,
-    "scannedCount": 143,
+    "scannedCount": 144,
     "skippedCount": 0,
     "architecture": {
       "namespaces": [
@@ -34,9 +34,9 @@
         {
           "folder": "src/bots",
           "moduleCount": 16,
-          "afferentCoupling": 4,
+          "afferentCoupling": 5,
           "efferentCoupling": 10,
-          "instability": 0.714
+          "instability": 0.667
         },
         {
           "folder": "src/features/board",
@@ -82,7 +82,7 @@
         },
         {
           "folder": "src/pages",
-          "moduleCount": 2,
+          "moduleCount": 3,
           "afferentCoupling": 1,
           "efferentCoupling": 5,
           "instability": 0.833

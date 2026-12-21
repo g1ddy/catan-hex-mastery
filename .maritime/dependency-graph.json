@@ -154,6 +154,7 @@
         "src/features/game/hooks/useAutoResolveRoll.ts",
         "src/features/game/hooks/useGameScreenState.ts",
         "src/pages/SetupPage.tsx",
+        "src/pages/BotPresetModal.tsx",
         "src/main.tsx"
       ],
       "coreModule": false,
@@ -442,7 +443,8 @@
       ],
       "dependents": [
         "src/pages/GamePage.tsx",
-        "src/pages/SetupPage.tsx"
+        "src/pages/SetupPage.tsx",
+        "src/pages/BotPresetModal.tsx"
       ],
       "orphan": false
     },
@@ -7926,7 +7928,9 @@
         "src/features/game/GameLayout.tsx",
         "src/features/coach/components/AnalystShell.tsx",
         "src/features/coach/components/CoachShell.tsx",
-        "src/features/game/components/TooltipRenderers.tsx"
+        "src/features/game/components/TooltipRenderers.tsx",
+        "src/pages/SetupPage.tsx",
+        "src/pages/BotPresetModal.tsx"
       ],
       "coreModule": false,
       "couldNotResolve": false,
@@ -12385,6 +12389,42 @@
           "coreModule": false,
           "couldNotResolve": false,
           "dependencyTypes": [
+            "local",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "./BotPresetModal",
+          "resolved": "src/pages/BotPresetModal.tsx",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "npm",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": false,
+          "moduleSystem": "es6",
+          "module": "lucide-react",
+          "resolved": "node_modules/lucide-react/dist/cjs/lucide-react.js",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": true
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
             "npm",
             "npm-dev",
             "import"
@@ -12475,6 +12515,71 @@
         "local",
         "import"
       ]
+    },
+    {
+      "source": "src/pages/BotPresetModal.tsx",
+      "valid": true,
+      "dependencies": [
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": true,
+          "moduleSystem": "es6",
+          "module": "../bots/botCycle",
+          "resolved": "src/bots/botCycle.ts",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": false
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "npm",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": false,
+          "moduleSystem": "es6",
+          "module": "lucide-react",
+          "resolved": "node_modules/lucide-react/dist/cjs/lucide-react.js",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": true
+        },
+        {
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "npm",
+            "npm-dev",
+            "import"
+          ],
+          "dynamic": false,
+          "exoticallyRequired": false,
+          "followable": false,
+          "moduleSystem": "es6",
+          "module": "react",
+          "resolved": "node_modules/react/index.js",
+          "valid": true,
+          "preCompilationOnly": false,
+          "matchesDoNotFollow": true
+        }
+      ],
+      "dependents": [
+        "src/pages/SetupPage.tsx"
+      ],
+      "orphan": false
     },
     {
       "source": "src/game/analysis/index.ts",
@@ -12727,8 +12832,8 @@
     "error": 0,
     "ignore": 0,
     "info": 0,
-    "totalCruised": 163,
-    "totalDependenciesCruised": 568,
+    "totalCruised": 164,
+    "totalDependenciesCruised": 573,
     "violations": [],
     "warn": 0,
     "optionsUsed": {
@@ -12958,7 +13063,7 @@
       "version": "18.9.1",
       "nodeVersionSupported": "^22||^24||>=26",
       "nodeVersionFound": "v22.13.0",
-      "osVersionFound": "x64 linux@7.0.0-1020-azure",
+      "osVersionFound": "x64 linux@7.0.0-1018-aws",
       "transpilersFound": [
         {
           "name": "javascript",

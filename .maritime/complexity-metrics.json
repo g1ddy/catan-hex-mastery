@@ -18,8 +18,8 @@
   "src/bots/botCycle.ts": {
     "complexity": 4,
     "loc": 159,
-    "instability": 0.8,
-    "fanIn": 2,
+    "instability": 0.73,
+    "fanIn": 3,
     "fanOut": 8,
     "scanned": true
   },
@@ -1113,10 +1113,18 @@
   },
   "src/pages/SetupPage.tsx": {
     "complexity": 6,
-    "loc": 282,
-    "instability": 0.88,
+    "loc": 275,
+    "instability": 0.9,
     "fanIn": 1,
-    "fanOut": 7,
+    "fanOut": 9,
+    "scanned": true
+  },
+  "src/pages/BotPresetModal.tsx": {
+    "complexity": 4,
+    "loc": 154,
+    "instability": 0.75,
+    "fanIn": 1,
+    "fanOut": 3,
     "scanned": true
   },
   "src/game/analysis/index.ts": {
