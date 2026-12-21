@@ -24,14 +24,49 @@ test.describe('Bot Scenario Propagation', () => {
         await expect(page.locator('body')).toContainText('P3: Defensive Bot');
     });
 
-    test('allows selecting Deep (MCTS) bot pool preset on setup page', async ({ page }) => {
+    test('allows selecting Deep (MCTS) bot pool preset via modal on setup page', async ({ page }) => {
         await page.goto('/');
 
-        await page.getByLabel('Deep (MCTS)').check();
+        await page.getByRole('button', { name: 'Change Preset' }).click();
+        const dialog = page.getByRole('dialog', { name: 'Bot Pool Preset' });
+        await expect(dialog).toBeVisible();
+
+        await dialog.getByLabel('Deep (MCTS)').check();
+        await expect(dialog).toContainText('Balanced (MCTS)');
+        await dialog.getByRole('button', { name: 'Done' }).click();
+        await expect(dialog).toBeHidden();
+
+        await expect(page.locator('.preset-summary-bar')).toContainText('Deep (MCTS)');
         await page.getByRole('button', { name: '1 Player vs 2 Bots' }).click();
 
         await expect(page).toHaveURL(/\/game\?bot_preset=deep/);
         await expect(page.getByTestId('game-layout')).toBeVisible({ timeout: 10000 });
         await expect(page.locator('body')).toContainText('(MCTS)');
+    });
+
+    test('scrolls cleanly on short mobile viewports and dismisses preset modal via Escape', async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 420 });
+        await page.goto('/');
+
+        const shell = page.locator('.setup-shell');
+        const scrollMetrics = await shell.evaluate((el) => {
+            el.scrollTop = el.scrollHeight;
+            return {
+                overflowY: getComputedStyle(el).overflowY,
+                scrollHeight: el.scrollHeight,
+                clientHeight: el.clientHeight,
+                scrollTop: el.scrollTop,
+            };
+        });
+
+        expect(scrollMetrics.overflowY).toBe('auto');
+        expect(scrollMetrics.scrollHeight).toBeGreaterThan(scrollMetrics.clientHeight);
+        expect(scrollMetrics.scrollTop).toBeGreaterThan(0);
+
+        await page.getByRole('button', { name: 'Change Preset' }).click();
+        const dialog = page.getByRole('dialog', { name: 'Bot Pool Preset' });
+        await expect(dialog).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
     });
 });

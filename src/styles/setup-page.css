@@ -41,6 +41,7 @@
   width: 100%;
   max-width: 56rem;
   margin: auto 0;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -93,7 +94,7 @@
   padding: clamp(1.25rem, 3vw, 2rem);
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .setup-section {
@@ -116,7 +117,7 @@
 .setup-section-title {
   margin: 0;
   padding: 0;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -128,17 +129,196 @@
   color: var(--text-muted);
 }
 
-/* Preset Radio Group */
-.preset-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+.setup-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-@media (max-width: 680px) {
-  .preset-grid {
-    grid-template-columns: 1fr;
+/* Compact Bot Pool Preset Summary Bar */
+.preset-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 0.75rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.preset-summary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+.preset-summary-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.preset-summary-active {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.preset-summary-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.preset-summary-sep {
+  margin: 0 0.45rem;
+  color: var(--text-muted);
+}
+
+.preset-summary-desc {
+  color: var(--text-secondary);
+}
+
+.preset-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-strong);
+  background: hsl(218 20% 21%);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.preset-trigger-btn:hover {
+  background: hsl(218 20% 25%);
+  border-color: var(--accent-amber);
+  transform: translateY(-1px);
+}
+
+.preset-trigger-btn:active {
+  transform: translateY(0);
+}
+
+.preset-trigger-btn:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .preset-trigger-btn {
+    width: 100%;
   }
+}
+
+/* Native Bot Pool Preset Modal Dialog */
+dialog.preset-dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(86dvh, 42rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-top-color: hsl(40 30% 90% / 0.16);
+  border-radius: 1rem;
+  background: hsl(218 21% 13%);
+  color: var(--text-primary);
+  box-shadow: 0 30px 70px -15px hsl(220 45% 3% / 0.85);
+}
+
+dialog.preset-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.preset-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: hsl(220 38% 5% / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.preset-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: clamp(1.15rem, 3vw, 1.5rem);
+}
+
+.preset-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.preset-dialog-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.preset-dialog-subtitle {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.preset-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.preset-dialog-close:hover {
+  background: var(--surface-card-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.preset-dialog-close:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+.preset-dialog-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
 
 .preset-option {
@@ -146,7 +326,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  padding: 0.95rem 1rem;
+  padding: 0.9rem 1rem;
   border-radius: 0.75rem;
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
@@ -184,7 +364,8 @@
 .preset-body {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -245,12 +426,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.65rem;
-  padding: 0.65rem 0.9rem;
+  gap: 0.35rem 0.6rem;
+  padding: 0.7rem 0.9rem;
   border-radius: 0.6rem;
-  background: hsl(218 22% 11% / 0.75);
+  background: hsl(218 23% 10%);
   border: 1px solid hsl(216 15% 21%);
   font-size: 0.8125rem;
+  line-height: 1.45;
   color: var(--text-secondary);
 }
 
@@ -261,6 +443,40 @@
 
 .roster-names {
   color: var(--text-primary);
+}
+
+.preset-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.preset-dialog-done {
+  min-block-size: 44px;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.6rem;
+  border: 1px solid hsl(174 52% 48% / 0.55);
+  border-top-color: hsl(174 62% 64% / 0.45);
+  background: linear-gradient(180deg, var(--accent-teal) 0%, var(--accent-teal-deep) 100%);
+  color: hsl(0 0% 100%);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.preset-dialog-done:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.preset-dialog-done:active {
+  transform: translateY(0);
+}
+
+.preset-dialog-done:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
 }
 
 /* Scenario Action Buttons */
@@ -276,7 +492,7 @@
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 340px) {
   .scenario-grid {
     grid-template-columns: 1fr;
   }
@@ -425,6 +641,7 @@
 
 .setup-footer {
   margin-top: 1.5rem;
+  flex-shrink: 0;
   font-size: 0.75rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   color: var(--text-muted);
@@ -432,12 +649,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .preset-trigger-btn,
+  .preset-dialog-close,
+  .preset-dialog-done,
   .preset-option,
   .scenario-btn,
   .dev-btn {
     transition: none;
   }
 
+  .preset-trigger-btn:hover,
+  .preset-trigger-btn:active,
+  .preset-dialog-done:hover,
+  .preset-dialog-done:active,
   .preset-option:hover,
   .scenario-btn:hover,
   .scenario-btn:active {

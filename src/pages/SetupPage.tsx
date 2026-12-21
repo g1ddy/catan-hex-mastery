@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { SlidersHorizontal } from 'lucide-react';
 import { Tooltip } from 'react-tooltip';
 import { GAME_CONFIG } from '../game/core/config';
 import {
     BOT_PRESETS,
-    BOT_PRESET_LIST,
     DEFAULT_BOT_PRESET,
     isBotPresetId,
     type BotPresetId,
 } from '../bots/botCycle';
+import { BotPresetModal } from './BotPresetModal';
 import 'react-tooltip/dist/react-tooltip.css';
 import '../styles/setup-page.css';
 
@@ -80,8 +81,16 @@ function SeatCompositionDots({ humans, bots }: { humans: number; bots: number })
 export function SetupPage() {
     const navigate = useNavigate();
     const location = useLocation();
+    const presetDialogRef = useRef<HTMLDialogElement>(null);
     const initialSearch = location.search || window.location.search;
     const [selectedPreset, setSelectedPreset] = useState<BotPresetId>(() => getInitialPreset(initialSearch));
+
+    const openPresetModal = () => {
+        const dialog = presetDialogRef.current;
+        if (!dialog || dialog.open) return;
+        dialog.showModal();
+        dialog.querySelector<HTMLInputElement>('input[type="radio"]:checked')?.focus();
+    };
 
     const startGame = (numPlayers: number, mode: string, numBots: number = 0) => {
         const params = new URLSearchParams(location.search || window.location.search);
@@ -108,7 +117,6 @@ export function SetupPage() {
     const isLocalMode = GAME_CONFIG.mode === 'local';
     // eslint-disable-next-line security/detect-object-injection
     const activePreset = BOT_PRESETS[selectedPreset];
-    const rosterSummary = activePreset.pool.map((entry) => entry.name).join(' · ');
 
     return (
         <div className="setup-shell">
@@ -127,59 +135,38 @@ export function SetupPage() {
                 </header>
 
                 <div className="setup-workbench">
-                    <fieldset className="setup-section">
-                        <legend className="setup-section-title">1. Bot Pool Preset</legend>
-                        <p className="setup-section-hint" style={{ margin: 0 }}>
-                            Opponents are drawn randomly from this pool.
-                        </p>
-
-                        <div className="preset-grid">
-                            {BOT_PRESET_LIST.map((preset) => {
-                                const inputId = `bot-preset-${preset.id}`;
-                                const descId = `bot-preset-desc-${preset.id}`;
-                                const isSelected = selectedPreset === preset.id;
-
-                                return (
-                                    <label
-                                        key={preset.id}
-                                        htmlFor={inputId}
-                                        className="preset-option"
-                                        data-selected={isSelected ? 'true' : 'false'}
-                                    >
-                                        <input
-                                            id={inputId}
-                                            type="radio"
-                                            name="bot-preset"
-                                            value={preset.id}
-                                            checked={isSelected}
-                                            onChange={() => setSelectedPreset(preset.id)}
-                                            aria-describedby={descId}
-                                            className="preset-radio"
-                                        />
-                                        <span className="preset-body">
-                                            <span className="preset-label-row">
-                                                <span className="preset-label">{preset.label}</span>
-                                                <span className="preset-count">{preset.pool.length} bots</span>
-                                            </span>
-                                            <span id={descId} className="preset-desc">
-                                                {preset.description}
-                                            </span>
-                                        </span>
-                                    </label>
-                                );
-                            })}
+                    <section className="preset-summary-bar" aria-labelledby="bot-preset-heading">
+                        <div className="preset-summary-copy">
+                            <div className="preset-summary-meta">
+                                <h2 id="bot-preset-heading" className="setup-section-title">
+                                    Bot Pool Preset
+                                </h2>
+                                <span className="preset-count">{activePreset.pool.length} bots</span>
+                            </div>
+                            <p className="preset-summary-active">
+                                <strong className="preset-summary-name">{activePreset.label}</strong>
+                                <span className="preset-summary-sep" aria-hidden="true">·</span>
+                                <span className="preset-summary-desc">{activePreset.description}</span>
+                            </p>
                         </div>
 
-                        <div className="roster-strip" aria-live="polite">
-                            <span className="roster-strip-label">Active pool:</span>
-                            <span className="roster-names">{rosterSummary}</span>
-                        </div>
-                    </fieldset>
+                        <button
+                            id="open-bot-preset-modal"
+                            type="button"
+                            onClick={openPresetModal}
+                            aria-haspopup="dialog"
+                            aria-controls="bot-preset-dialog"
+                            className="preset-trigger-btn"
+                        >
+                            <SlidersHorizontal size={16} aria-hidden="true" />
+                            <span>Change Preset</span>
+                        </button>
+                    </section>
 
                     <section className="setup-section" aria-labelledby="bot-scenarios-heading">
                         <div className="setup-section-head">
                             <h2 id="bot-scenarios-heading" className="setup-section-title">
-                                2. Bot Scenarios
+                                Bot Scenarios
                             </h2>
                             <span className="setup-section-hint">3-seat Catan training table</span>
                         </div>
@@ -276,6 +263,12 @@ export function SetupPage() {
             <footer className="setup-footer">
                 v{import.meta.env.VITE_APP_VERSION || APP_VERSION_FALLBACK}
             </footer>
+
+            <BotPresetModal
+                dialogRef={presetDialogRef}
+                selectedPreset={selectedPreset}
+                onSelectPreset={setSelectedPreset}
+            />
         </div>
     );
 }
