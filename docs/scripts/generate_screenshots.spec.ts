@@ -18,7 +18,7 @@ test.describe('Documentation Screenshots', () => {
     await expect(page.getByRole('heading', { name: 'Hex Mastery' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Change Preset' })).toBeVisible();
 
-    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-landing.png') });
+    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-landing.png'), animations: 'disabled' });
   });
 
   test('generate setup-preset-modal.png', async ({ page }) => {
@@ -31,7 +31,7 @@ test.describe('Documentation Screenshots', () => {
     await dialog.getByLabel('Deep (MCTS)').check();
     await expect(dialog).toContainText('Balanced (MCTS)');
 
-    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-preset-modal.png') });
+    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-preset-modal.png'), animations: 'disabled' });
   });
 
   test('generate setup-landing-mobile.png', async ({ page }) => {
@@ -41,7 +41,7 @@ test.describe('Documentation Screenshots', () => {
     await expect(page.getByRole('heading', { name: 'Hex Mastery' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Change Preset' })).toBeVisible();
 
-    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-landing-mobile.png') });
+    await page.screenshot({ path: path.join(OUTPUT_DIR, 'setup-landing-mobile.png'), animations: 'disabled' });
   });
 
   test('generate hero-board-desktop.png', async ({ page }) => {
