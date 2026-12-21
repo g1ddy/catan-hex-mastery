@@ -9,39 +9,263 @@
   },
   "src/pages/GamePage.tsx": {
     "complexity": 6,
-    "loc": 112,
+    "loc": 113,
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
     "scanned": true
   },
-  "src/adapters/runtime/boardgame.ts": {
+  "src/bots/botCycle.ts": {
+    "complexity": 4,
+    "loc": 159,
+    "instability": 0.8,
+    "fanIn": 2,
+    "fanOut": 8,
+    "scanned": true
+  },
+  "src/bots/AggressiveBot.ts": {
+    "complexity": 2,
+    "loc": 9,
+    "instability": 0.67,
+    "fanIn": 1,
+    "fanOut": 2,
+    "scanned": true
+  },
+  "src/bots/CatanBot.ts": {
+    "complexity": 8,
+    "loc": 97,
+    "instability": 0.62,
+    "fanIn": 5,
+    "fanOut": 8,
+    "scanned": true
+  },
+  "src/game/ai/search/SearchRandom.ts": {
+    "complexity": 3,
+    "loc": 61,
+    "instability": 0,
+    "fanIn": 8,
+    "fanOut": 0,
+    "scanned": true
+  },
+  "src/game/analysis/coach.ts": {
+    "complexity": 11,
+    "loc": 209,
+    "instability": 0.43,
+    "fanIn": 16,
+    "fanOut": 12,
+    "scanned": true
+  },
+  "src/game/core/types.ts": {
     "complexity": 1,
-    "loc": 10,
+    "loc": 202,
+    "instability": 0.01,
+    "fanIn": 82,
+    "fanOut": 1,
+    "scanned": true
+  },
+  "src/game/core/constants.ts": {
+    "complexity": 1,
+    "loc": 32,
+    "instability": 0,
+    "fanIn": 20,
+    "fanOut": 0,
+    "scanned": true
+  },
+  "src/game/core/validation.ts": {
+    "complexity": 8,
+    "loc": 65,
+    "instability": 0.08,
+    "fanIn": 12,
+    "fanOut": 1,
+    "scanned": true
+  },
+  "src/game/geometry/hexUtils.ts": {
+    "complexity": 6,
+    "loc": 195,
+    "instability": 0.12,
+    "fanIn": 15,
+    "fanOut": 2,
+    "scanned": true
+  },
+  "src/game/geometry/math.ts": {
+    "complexity": 2,
+    "loc": 38,
+    "instability": 0,
+    "fanIn": 2,
+    "fanOut": 0,
+    "scanned": true
+  },
+  "src/game/rules/queries.ts": {
+    "complexity": 9,
+    "loc": 234,
+    "instability": 0.5,
+    "fanIn": 8,
+    "fanOut": 8,
+    "scanned": true
+  },
+  "src/game/mechanics/costs.ts": {
+    "complexity": 2,
+    "loc": 21,
+    "instability": 0.29,
+    "fanIn": 5,
+    "fanOut": 2,
+    "scanned": true
+  },
+  "src/game/core/config.ts": {
+    "complexity": 1,
+    "loc": 76,
+    "instability": 0.05,
+    "fanIn": 18,
+    "fanOut": 1,
+    "scanned": true
+  },
+  "src/game/rules/robberRules.ts": {
+    "complexity": 5,
+    "loc": 51,
+    "instability": 0.67,
+    "fanIn": 2,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/game/core/utils/objectUtils.ts": {
+    "complexity": 4,
+    "loc": 33,
+    "instability": 0,
+    "fanIn": 20,
+    "fanOut": 0,
+    "scanned": true
+  },
+  "src/game/mechanics/resources.ts": {
+    "complexity": 4,
+    "loc": 69,
     "instability": 0.5,
     "fanIn": 4,
     "fanOut": 4,
     "scanned": true
   },
-  "src/bots/botCycle.ts": {
-    "complexity": 4,
-    "loc": 130,
-    "instability": 0.75,
+  "src/game/rules/spatial.ts": {
+    "complexity": 7,
+    "loc": 143,
+    "instability": 0.5,
+    "fanIn": 4,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/game/analysis/adviceConstants.ts": {
+    "complexity": 1,
+    "loc": 18,
+    "instability": 0,
     "fanIn": 2,
+    "fanOut": 0,
+    "scanned": true
+  },
+  "src/game/analysis/advisors/RoadAdvisor.ts": {
+    "complexity": 8,
+    "loc": 233,
+    "instability": 0.86,
+    "fanIn": 1,
     "fanOut": 6,
     "scanned": true
   },
-  "src/adapters/runtime/CatanMCTSBot.ts": {
-    "complexity": 3,
-    "loc": 57,
-    "instability": 0.83,
-    "fanIn": 1,
-    "fanOut": 5,
+  "src/game/analysis/analyst.ts": {
+    "complexity": 1,
+    "loc": 2,
+    "instability": 0.33,
+    "fanIn": 2,
+    "fanOut": 1,
     "scanned": true
   },
-  "src/bots/CatanMCTSBot.ts": {
+  "src/game/mechanics/production.ts": {
     "complexity": 10,
-    "loc": 117,
+    "loc": 34,
+    "instability": 0.8,
+    "fanIn": 1,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/game/analysis/types.ts": {
+    "complexity": 1,
+    "loc": 24,
+    "instability": 0,
+    "fanIn": 5,
+    "fanOut": 0,
+    "scanned": true
+  },
+  "src/game/analysis/advisors/SpatialAdvisor.ts": {
+    "complexity": 7,
+    "loc": 211,
+    "instability": 0.83,
+    "fanIn": 2,
+    "fanOut": 10,
+    "scanned": true
+  },
+  "src/game/mechanics/scoring.ts": {
+    "complexity": 2,
+    "loc": 22,
+    "instability": 0,
+    "fanIn": 1,
+    "fanOut": 0,
+    "scanned": true
+  },
+  "src/game/analysis/advisors/TradeAdvisor.ts": {
+    "complexity": 5,
+    "loc": 37,
+    "instability": 0.8,
+    "fanIn": 1,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/game/mechanics/trade.ts": {
+    "complexity": 4,
+    "loc": 149,
+    "instability": 0.33,
+    "fanIn": 6,
+    "fanOut": 3,
+    "scanned": true
+  },
+  "src/game/rules/enumerator.ts": {
+    "complexity": 6,
+    "loc": 153,
+    "instability": 0.6,
+    "fanIn": 4,
+    "fanOut": 6,
+    "scanned": true
+  },
+  "src/game/rules/validator.ts": {
+    "complexity": 11,
+    "loc": 75,
+    "instability": 0.4,
+    "fanIn": 6,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/game/rules/moveValidation.ts": {
+    "complexity": 6,
+    "loc": 139,
+    "instability": 0.92,
+    "fanIn": 1,
+    "fanOut": 11,
+    "scanned": true
+  },
+  "src/game/rules/economy.ts": {
+    "complexity": 2,
+    "loc": 49,
+    "instability": 0.8,
+    "fanIn": 1,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/bots/BotCoach.ts": {
+    "complexity": 4,
+    "loc": 71,
+    "instability": 0.86,
+    "fanIn": 1,
+    "fanOut": 6,
+    "scanned": true
+  },
+  "src/bots/logic/BotCoachSearch.ts": {
+    "complexity": 6,
+    "loc": 154,
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
@@ -71,108 +295,12 @@
     "fanOut": 4,
     "scanned": true
   },
-  "src/game/core/config.ts": {
-    "complexity": 1,
-    "loc": 76,
-    "instability": 0.05,
-    "fanIn": 18,
-    "fanOut": 1,
-    "scanned": true
-  },
-  "src/game/core/types.ts": {
-    "complexity": 1,
-    "loc": 202,
-    "instability": 0.01,
-    "fanIn": 81,
-    "fanOut": 1,
-    "scanned": true
-  },
-  "src/game/core/constants.ts": {
-    "complexity": 1,
-    "loc": 32,
-    "instability": 0,
-    "fanIn": 20,
-    "fanOut": 0,
-    "scanned": true
-  },
-  "src/game/core/utils/objectUtils.ts": {
-    "complexity": 4,
-    "loc": 33,
-    "instability": 0,
-    "fanIn": 20,
-    "fanOut": 0,
-    "scanned": true
-  },
-  "src/game/geometry/hexUtils.ts": {
-    "complexity": 6,
-    "loc": 195,
-    "instability": 0.12,
-    "fanIn": 15,
-    "fanOut": 2,
-    "scanned": true
-  },
-  "src/game/geometry/math.ts": {
-    "complexity": 2,
-    "loc": 38,
-    "instability": 0,
-    "fanIn": 2,
-    "fanOut": 0,
-    "scanned": true
-  },
   "src/game/analysis/spatialAnalysis.ts": {
     "complexity": 14,
     "loc": 271,
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
-    "scanned": true
-  },
-  "src/game/rules/queries.ts": {
-    "complexity": 9,
-    "loc": 234,
-    "instability": 0.5,
-    "fanIn": 8,
-    "fanOut": 8,
-    "scanned": true
-  },
-  "src/game/core/validation.ts": {
-    "complexity": 8,
-    "loc": 65,
-    "instability": 0.08,
-    "fanIn": 12,
-    "fanOut": 1,
-    "scanned": true
-  },
-  "src/game/mechanics/costs.ts": {
-    "complexity": 2,
-    "loc": 21,
-    "instability": 0.29,
-    "fanIn": 5,
-    "fanOut": 2,
-    "scanned": true
-  },
-  "src/game/rules/robberRules.ts": {
-    "complexity": 5,
-    "loc": 51,
-    "instability": 0.67,
-    "fanIn": 2,
-    "fanOut": 4,
-    "scanned": true
-  },
-  "src/game/mechanics/resources.ts": {
-    "complexity": 4,
-    "loc": 69,
-    "instability": 0.5,
-    "fanIn": 4,
-    "fanOut": 4,
-    "scanned": true
-  },
-  "src/game/rules/spatial.ts": {
-    "complexity": 7,
-    "loc": 143,
-    "instability": 0.5,
-    "fanIn": 4,
-    "fanOut": 4,
     "scanned": true
   },
   "src/game/analysis/probability.ts": {
@@ -205,14 +333,6 @@
     "instability": 0.11,
     "fanIn": 8,
     "fanOut": 1,
-    "scanned": true
-  },
-  "src/game/ai/search/SearchRandom.ts": {
-    "complexity": 3,
-    "loc": 61,
-    "instability": 0,
-    "fanIn": 6,
-    "fanOut": 0,
     "scanned": true
   },
   "src/game/ai/search/SearchResult.ts": {
@@ -287,38 +407,6 @@
     "fanOut": 5,
     "scanned": true
   },
-  "src/game/rules/validator.ts": {
-    "complexity": 11,
-    "loc": 75,
-    "instability": 0.4,
-    "fanIn": 6,
-    "fanOut": 4,
-    "scanned": true
-  },
-  "src/game/rules/moveValidation.ts": {
-    "complexity": 6,
-    "loc": 139,
-    "instability": 0.92,
-    "fanIn": 1,
-    "fanOut": 11,
-    "scanned": true
-  },
-  "src/game/mechanics/trade.ts": {
-    "complexity": 4,
-    "loc": 149,
-    "instability": 0.33,
-    "fanIn": 6,
-    "fanOut": 3,
-    "scanned": true
-  },
-  "src/game/rules/economy.ts": {
-    "complexity": 2,
-    "loc": 49,
-    "instability": 0.8,
-    "fanIn": 1,
-    "fanOut": 4,
-    "scanned": true
-  },
   "src/game/moves/robber.ts": {
     "complexity": 8,
     "loc": 75,
@@ -367,14 +455,6 @@
     "fanOut": 4,
     "scanned": true
   },
-  "src/game/rules/enumerator.ts": {
-    "complexity": 6,
-    "loc": 153,
-    "instability": 0.75,
-    "fanIn": 2,
-    "fanOut": 6,
-    "scanned": true
-  },
   "src/game/ai/search/index.ts": {
     "complexity": 1,
     "loc": 9,
@@ -407,131 +487,11 @@
     "fanOut": 3,
     "scanned": true
   },
-  "src/bots/profiles/MctsBotProfile.ts": {
-    "complexity": 1,
-    "loc": 117,
-    "instability": 0.33,
-    "fanIn": 2,
-    "fanOut": 1,
-    "scanned": true
-  },
-  "src/adapters/runtime/boardgameMoves.ts": {
-    "complexity": 2,
-    "loc": 41,
-    "instability": 0.43,
-    "fanIn": 4,
-    "fanOut": 3,
-    "scanned": true
-  },
-  "src/bots/AggressiveBot.ts": {
-    "complexity": 2,
-    "loc": 9,
-    "instability": 0.67,
-    "fanIn": 1,
-    "fanOut": 2,
-    "scanned": true
-  },
-  "src/bots/CatanBot.ts": {
-    "complexity": 9,
-    "loc": 111,
-    "instability": 0.55,
-    "fanIn": 5,
-    "fanOut": 6,
-    "scanned": true
-  },
-  "src/game/analysis/coach.ts": {
-    "complexity": 11,
-    "loc": 209,
-    "instability": 0.43,
-    "fanIn": 16,
-    "fanOut": 12,
-    "scanned": true
-  },
-  "src/game/analysis/adviceConstants.ts": {
-    "complexity": 1,
-    "loc": 18,
-    "instability": 0,
-    "fanIn": 2,
-    "fanOut": 0,
-    "scanned": true
-  },
-  "src/game/analysis/advisors/RoadAdvisor.ts": {
-    "complexity": 8,
-    "loc": 233,
-    "instability": 0.86,
-    "fanIn": 1,
-    "fanOut": 6,
-    "scanned": true
-  },
-  "src/game/analysis/analyst.ts": {
-    "complexity": 1,
-    "loc": 2,
-    "instability": 0.33,
-    "fanIn": 2,
-    "fanOut": 1,
-    "scanned": true
-  },
-  "src/game/mechanics/production.ts": {
-    "complexity": 10,
-    "loc": 34,
-    "instability": 0.8,
-    "fanIn": 1,
-    "fanOut": 4,
-    "scanned": true
-  },
-  "src/game/analysis/types.ts": {
-    "complexity": 1,
-    "loc": 24,
-    "instability": 0,
-    "fanIn": 5,
-    "fanOut": 0,
-    "scanned": true
-  },
-  "src/game/analysis/advisors/SpatialAdvisor.ts": {
-    "complexity": 7,
-    "loc": 211,
-    "instability": 0.83,
-    "fanIn": 2,
-    "fanOut": 10,
-    "scanned": true
-  },
-  "src/game/mechanics/scoring.ts": {
-    "complexity": 2,
-    "loc": 22,
-    "instability": 0,
-    "fanIn": 1,
-    "fanOut": 0,
-    "scanned": true
-  },
-  "src/game/analysis/advisors/TradeAdvisor.ts": {
-    "complexity": 5,
-    "loc": 37,
-    "instability": 0.8,
-    "fanIn": 1,
-    "fanOut": 4,
-    "scanned": true
-  },
-  "src/bots/BotCoach.ts": {
-    "complexity": 4,
-    "loc": 70,
-    "instability": 0.86,
-    "fanIn": 1,
-    "fanOut": 6,
-    "scanned": true
-  },
-  "src/bots/logic/BotCoachSearch.ts": {
-    "complexity": 6,
-    "loc": 154,
-    "instability": 0.8,
-    "fanIn": 1,
-    "fanOut": 4,
-    "scanned": true
-  },
   "src/bots/utils/ActionUtils.ts": {
     "complexity": 2,
     "loc": 24,
-    "instability": 0.25,
-    "fanIn": 3,
+    "instability": 0.2,
+    "fanIn": 4,
     "fanOut": 1,
     "scanned": true
   },
@@ -553,10 +513,18 @@
   },
   "src/bots/logic/OptimalMoveFilter.ts": {
     "complexity": 10,
-    "loc": 228,
+    "loc": 236,
     "instability": 0.89,
     "fanIn": 1,
     "fanOut": 8,
+    "scanned": true
+  },
+  "src/bots/CatanPlayerBot.ts": {
+    "complexity": 1,
+    "loc": 34,
+    "instability": 0.13,
+    "fanIn": 7,
+    "fanOut": 1,
     "scanned": true
   },
   "src/bots/BalancedBot.ts": {
@@ -565,6 +533,22 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "scanned": true
+  },
+  "src/bots/CatanMCTSBot.ts": {
+    "complexity": 10,
+    "loc": 109,
+    "instability": 0.8,
+    "fanIn": 1,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/bots/profiles/MctsBotProfile.ts": {
+    "complexity": 1,
+    "loc": 117,
+    "instability": 0.33,
+    "fanIn": 2,
+    "fanOut": 1,
     "scanned": true
   },
   "src/bots/DefensiveBot.ts": {
@@ -583,12 +567,44 @@
     "fanOut": 2,
     "scanned": true
   },
+  "src/bots/RandomBot.ts": {
+    "complexity": 6,
+    "loc": 63,
+    "instability": 0.8,
+    "fanIn": 1,
+    "fanOut": 4,
+    "scanned": true
+  },
   "src/GameClient.tsx": {
     "complexity": 4,
-    "loc": 94,
-    "instability": 0.89,
+    "loc": 96,
+    "instability": 0.9,
     "fanIn": 1,
-    "fanOut": 8,
+    "fanOut": 9,
+    "scanned": true
+  },
+  "src/adapters/runtime/boardgameBotAdapter.ts": {
+    "complexity": 4,
+    "loc": 60,
+    "instability": 0.8,
+    "fanIn": 1,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/adapters/runtime/boardgame.ts": {
+    "complexity": 1,
+    "loc": 10,
+    "instability": 0.8,
+    "fanIn": 1,
+    "fanOut": 4,
+    "scanned": true
+  },
+  "src/adapters/runtime/boardgameMoves.ts": {
+    "complexity": 2,
+    "loc": 41,
+    "instability": 0.5,
+    "fanIn": 3,
+    "fanOut": 3,
     "scanned": true
   },
   "src/adapters/runtime/BoardgameView.tsx": {
@@ -1097,10 +1113,10 @@
   },
   "src/pages/SetupPage.tsx": {
     "complexity": 6,
-    "loc": 235,
-    "instability": 0.86,
+    "loc": 282,
+    "instability": 0.88,
     "fanIn": 1,
-    "fanOut": 6,
+    "fanOut": 7,
     "scanned": true
   },
   "src/game/analysis/index.ts": {

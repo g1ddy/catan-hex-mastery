@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "toolVersion": "0.1.0-beta.9",
-  "generatedAt": "2026-12-21T04:59:17.943Z",
+  "generatedAt": "2026-12-21T06:49:42.652Z",
   "sourceRoots": [
     "src"
   ],
@@ -11,9 +11,9 @@
     "report": "complexity-report.md"
   },
   "summary": {
-    "totalFiles": 141,
+    "totalFiles": 143,
     "healthScore": 89,
-    "scannedCount": 141,
+    "scannedCount": 143,
     "skippedCount": 0,
     "architecture": {
       "namespaces": [
@@ -21,22 +21,22 @@
           "folder": "src",
           "moduleCount": 4,
           "afferentCoupling": 1,
-          "efferentCoupling": 7,
-          "instability": 0.875
+          "efferentCoupling": 9,
+          "instability": 0.9
         },
         {
           "folder": "src/adapters",
           "moduleCount": 5,
-          "afferentCoupling": 8,
-          "efferentCoupling": 5,
-          "instability": 0.385
+          "afferentCoupling": 5,
+          "efferentCoupling": 4,
+          "instability": 0.444
         },
         {
           "folder": "src/bots",
-          "moduleCount": 14,
+          "moduleCount": 16,
           "afferentCoupling": 4,
-          "efferentCoupling": 11,
-          "instability": 0.733
+          "efferentCoupling": 10,
+          "instability": 0.714
         },
         {
           "folder": "src/features/board",
@@ -76,7 +76,7 @@
         {
           "folder": "src/game",
           "moduleCount": 60,
-          "afferentCoupling": 51,
+          "afferentCoupling": 53,
           "efferentCoupling": 1,
           "instability": 0.019
         },
@@ -84,13 +84,13 @@
           "folder": "src/pages",
           "moduleCount": 2,
           "afferentCoupling": 1,
-          "efferentCoupling": 4,
-          "instability": 0.8
+          "efferentCoupling": 5,
+          "instability": 0.833
         },
         {
           "folder": "src/styles",
-          "moduleCount": 2,
-          "afferentCoupling": 2,
+          "moduleCount": 3,
+          "afferentCoupling": 3,
           "efferentCoupling": 0,
           "instability": 0
         }
