@@ -15,8 +15,21 @@
 | `src/pages` | 3 | 1 ($C_a$) | 5 ($C_e$) | **0.833** |
 | `src/styles` | 2 | 2 ($C_a$) | 0 ($C_e$) | **0** |
 
+### 🧹 Dead Code & Dependency Hygiene (knip v6.59.0)
+* **Status**: measured (config: fallback)
+* **Unused Files**: 1 | **Unused Exports**: 26 | **Unused Types**: 18
+* **Unused Dependencies**: 2 | **Unlisted Dependencies**: 0 | **Unresolved Imports**: 0
+* _Note: Dead-code findings are reviewable evidence rather than automatically safe deletions; dynamic imports, framework conventions, and test helpers may require explicit entry-point configuration._
 
-**Last Updated:** 2026-12-21
+**Top Unused File Candidates:**
+- `src/game/analysis/index.ts`
+
+**Unused Dependencies:**
+- `react` (devDependency in `package.json`)
+- `ts-node` (devDependency in `package.json`)
+
+
+**Last Updated:** 2026-12-27
 
 ### 🏥 Repository Health Score: **88.0 / 100**
 
@@ -28,18 +41,18 @@
 ### 🔥 Top 10 High-Complexity Files (Compound Score)
 _Score = (LOC/10) + (Complexity*2) + (FanOut*2) + (Instability*20)_
 
-| File | Score | LOC | Complexity | Fan-Out | Instability |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `src/features/board/components/HexOverlays.tsx` | **87.2** | 148 | 19 | 9 | 0.82 |
-| `src/game/Game.ts` | **85.9** | 130 | 9 | 18 | 0.95 |
-| `src/game/moves/execution.ts` | **85.3** | 115 | 20 | 8 | 0.89 |
-| `src/game/analysis/spatialAnalysis.ts` | **79.4** | 271 | 14 | 5 | 0.71 |
-| `src/features/board/components/HexEdges.tsx` | **78.5** | 140 | 11 | 12 | 0.92 |
-| `src/features/game/GameLayout.tsx` | **77.5** | 210 | 7 | 12 | 0.92 |
-| `src/bots/logic/OptimalMoveFilter.ts` | **77.4** | 236 | 10 | 8 | 0.89 |
-| `src/pages/SetupPage.tsx` | **75.9** | 301 | 6 | 8 | 0.89 |
-| `src/game/analysis/coach.ts` | **75.5** | 209 | 11 | 12 | 0.43 |
-| `src/game/analysis/probability.ts` | **72.1** | 188 | 16 | 4 | 0.67 |
+| File | Score | LOC | Complexity | Fan-Out | Instability | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `src/features/board/components/HexOverlays.tsx` | **87.2** | 148 | 19 | 9 | 0.82 | Active |
+| `src/game/Game.ts` | **85.9** | 130 | 9 | 18 | 0.95 | Active |
+| `src/game/moves/execution.ts` | **85.3** | 115 | 20 | 8 | 0.89 | Active |
+| `src/game/analysis/spatialAnalysis.ts` | **79.4** | 271 | 14 | 5 | 0.71 | 1 unused export(s) |
+| `src/features/board/components/HexEdges.tsx` | **78.5** | 140 | 11 | 12 | 0.92 | Active |
+| `src/features/game/GameLayout.tsx` | **77.5** | 210 | 7 | 12 | 0.92 | Active |
+| `src/bots/logic/OptimalMoveFilter.ts` | **77.4** | 236 | 10 | 8 | 0.89 | Active |
+| `src/pages/SetupPage.tsx` | **75.9** | 301 | 6 | 8 | 0.89 | Active |
+| `src/game/analysis/coach.ts` | **75.5** | 209 | 11 | 12 | 0.43 | 1 unused export(s) |
+| `src/game/analysis/probability.ts` | **72.1** | 188 | 16 | 4 | 0.67 | Active |
 
 ### 🧠 Top 10 Logic-Heavy Files (Cyclomatic Complexity)
 | File | Max Complexity | LOC |
