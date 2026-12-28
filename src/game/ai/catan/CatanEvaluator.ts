@@ -14,12 +14,12 @@ export interface CatanEvaluatorWeights {
   /** @deprecated Compatibility alias for productionAdvantage. */ opponentPressure?: number;
 }
 
-export const DEFAULT_CATAN_EVALUATOR_WEIGHTS: Readonly<CatanEvaluatorWeights> = Object.freeze({
+const DEFAULT_CATAN_EVALUATOR_WEIGHTS: Readonly<CatanEvaluatorWeights> = Object.freeze({
   victoryPoints: 10, productionPips: 1, resourceDiversity: 3, synergyOreWheat: 4, synergyWoodBrick: 3,
   cities: 4, settlements: 2, roadLength: 0.5, settlementSpots: 1, ports: 2, productionAdvantage: 1,
 });
 
-export function validateEvaluatorWeights(weights: Record<string, number | undefined>): void {
+function validateEvaluatorWeights(weights: Record<string, number | undefined>): void {
   for (const [key, value] of Object.entries(weights)) {
     if (value !== undefined && (!Number.isFinite(value) || value < 0)) {
       throw new Error(`Invalid evaluator weight '${key}': ${value}. Weights must be non-negative finite numbers.`);
@@ -55,7 +55,7 @@ export function evaluatePortAccess(state: CatanSearchState, playerID: string): n
  * Note: This is an opponent-relative production signal, NOT a spatial blocking model.
  * Actual spatial blocking is deferred until existing geometry/rule primitives support it appropriately.
  */
-export function evaluateProductionAdvantage(playerID: string, players: readonly string[], pipsByPlayer: Record<string, Record<string, number>>): number {
+function evaluateProductionAdvantage(playerID: string, players: readonly string[], pipsByPlayer: Record<string, Record<string, number>>): number {
   const mine = evaluateProductionPips(pipsByPlayer[playerID] || {}); let highestOpponent = 0;
   for (const opponent of players) if (opponent !== playerID) highestOpponent = Math.max(highestOpponent, evaluateProductionPips(pipsByPlayer[opponent] || {}));
   return Math.max(-10, Math.min(10, mine - highestOpponent));

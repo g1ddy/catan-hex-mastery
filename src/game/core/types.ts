@@ -50,7 +50,7 @@ export interface Player {
   victoryPoints: number;
 }
 
-export interface SetupPhaseState {
+interface SetupPhaseState {
   activeRound: 1 | 2;
 }
 
@@ -59,7 +59,7 @@ export interface Vertex {
   type: 'settlement' | 'city';
 }
 
-export interface Edge {
+interface Edge {
   owner: string;
 }
 
@@ -120,7 +120,7 @@ export interface GameContext {
   gameover?: { winner?: string; draw?: boolean } | null;
 }
 
-export interface GameEvents {
+interface GameEvents {
   endTurn: () => void;
   setActivePlayers: (stages: Partial<Record<string, GameStage>>) => void;
 }
@@ -130,7 +130,7 @@ export interface GameRandom {
   Shuffle: <T>(values: T[]) => T[];
 }
 
-export interface MoveContext {
+interface MoveContext {
   G: GameState;
   ctx: GameContext;
   events: GameEvents;
@@ -166,7 +166,7 @@ export type BotMove = {
 }[keyof MoveArguments];
 
 // Strict Discriminated Union for Redux-style payloads
-export type MakeMovePayload = {
+type MakeMovePayload = {
   [K in keyof MoveArguments]: {
     type: K;
     args: MoveArguments[K];
@@ -184,7 +184,7 @@ export interface MakeMoveAction {
 export type GameAction = BotMove | MakeMoveAction;
 
 // Strict Client Moves Interface
-export type ValidMoveNames = Exclude<keyof MoveArguments, 'buyDevCard'>;
+type ValidMoveNames = Exclude<keyof MoveArguments, 'buyDevCard'>;
 
 export type ClientMoves = {
   [K in ValidMoveNames]: (...args: MoveArguments[K]) => void;

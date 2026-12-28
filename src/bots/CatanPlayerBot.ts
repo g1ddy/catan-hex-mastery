@@ -1,6 +1,6 @@
 import type { BotMove, GameContext, GameState } from '../game/core/types';
 
-export interface BotDecisionMetadata {
+interface BotDecisionMetadata {
     readonly message?: string;
     readonly iterations?: number;
     readonly rootVisits?: number;

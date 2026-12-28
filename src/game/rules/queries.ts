@@ -80,7 +80,7 @@ export const getValidSettlementSpots = (G: GameState, playerID: string, checkCos
  *
  * @param checkCost - If true, checks if the player can afford a city. Defaults to true.
  */
-export const getValidCitySpots = (G: GameState, playerID: string, checkCost = true): Set<string> => {
+const getValidCitySpots = (G: GameState, playerID: string, checkCost = true): Set<string> => {
     const validSpots = new Set<string>();
 
     if (!_canBuild(G, playerID, 'city', checkCost)) {

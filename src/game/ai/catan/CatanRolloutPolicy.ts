@@ -27,7 +27,7 @@ const DEFAULT_ACTION_BASE_WEIGHTS: Record<string, number> = { placeSettlement: 1
  * Note: `rollDice` merely transitions `rollStatus` to `ROLLING` without rolling dice; the actual
  * stochastic roll occurs in `resolveRoll`.
  */
-export function canEvaluateDeterministicSuccessor(action: CatanSearchAction): boolean {
+function canEvaluateDeterministicSuccessor(action: CatanSearchAction): boolean {
   switch (action.move) {
     case 'placeSettlement':
     case 'buildSettlement':
@@ -52,7 +52,7 @@ const DUMMY_RNG: SearchRandom = {
   die: () => { throw new Error('Deterministic candidate evaluation must not consume randomness.'); },
 };
 
-export function validateRolloutWeights(evalWeight: number, customWeights?: Partial<Record<string, number>>): void {
+function validateRolloutWeights(evalWeight: number, customWeights?: Partial<Record<string, number>>): void {
   if (!Number.isFinite(evalWeight) || evalWeight < 0) {
     throw new Error(`Invalid evalWeight '${evalWeight}'. Weights must be non-negative finite numbers.`);
   }

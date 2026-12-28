@@ -10,7 +10,7 @@ interface PlayerCardProps {
 // Regex to validate hex color codes (e.g., #E53935 or #E53)
 const HEX_COLOR_REGEX = /^#([0-9A-F]{3}){1,2}$/i;
 
-export function getPlayerCardStyles(isActive: boolean) {
+function getPlayerCardStyles(isActive: boolean) {
     const desktopBorder = isActive ? 'md:border-slate-400 md:bg-slate-800' : 'md:border-slate-700 md:bg-transparent';
     const mobileActive = isActive ? 'bg-slate-800 border-slate-600' : 'bg-transparent border-transparent opacity-75';
     return { desktopBorder, mobileActive };
@@ -93,7 +93,7 @@ function PlayerCard({ player, isActive }: PlayerCardProps) {
   );
 }
 
-export interface PlayerPanelProps {
+interface PlayerPanelProps {
   players: GameState['players'];
   currentPlayerId: string;
   className?: string;

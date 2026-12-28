@@ -3,7 +3,7 @@ import { GameContext } from '../../../game/core/types';
 import { UiMode, BuildMode } from '../../shared/types';
 import { useGameStatusMessage, CustomMessage } from '../hooks/useGameStatusMessage';
 
-export interface GameStatusBannerProps {
+interface GameStatusBannerProps {
     ctx: GameContext;
     playerID: string | null;
     uiMode: UiMode;

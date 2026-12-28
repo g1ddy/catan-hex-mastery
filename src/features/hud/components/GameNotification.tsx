@@ -5,7 +5,7 @@ import { useAutoDismissNotification } from '../hooks/useAutoDismissNotification'
 import { ProductionNotification } from './notifications/ProductionNotification';
 import { RobberNotification } from './notifications/RobberNotification';
 
-export interface GameNotificationProps {
+interface GameNotificationProps {
     G: GameState;
 }
 

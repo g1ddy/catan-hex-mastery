@@ -18,7 +18,7 @@ export interface OverlayEdgeProps {
     tooltip?: string;
 }
 
-export function getOverlayEdgeStyles(
+function getOverlayEdgeStyles(
     isRecommended?: boolean,
     heatmapColor?: string,
     tooltip?: string,

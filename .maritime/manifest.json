@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "toolVersion": "0.1.0-beta.11",
-  "generatedAt": "2026-12-28T00:34:39.769Z",
+  "generatedAt": "2026-12-28T05:13:01.541Z",
   "sourceRoots": [
     "src"
   ],
@@ -12,9 +12,9 @@
     "deadCode": "dead-code.json"
   },
   "summary": {
-    "totalFiles": 145,
-    "healthScore": 88,
-    "scannedCount": 145,
+    "totalFiles": 144,
+    "healthScore": 89,
+    "scannedCount": 144,
     "skippedCount": 0,
     "architecture": {
       "namespaces": [
@@ -76,7 +76,7 @@
         },
         {
           "folder": "src/game",
-          "moduleCount": 60,
+          "moduleCount": 59,
           "afferentCoupling": 53,
           "efferentCoupling": 1,
           "instability": 0.019
@@ -98,17 +98,17 @@
       ]
     },
     "maintainability": {
-      "score": 96.7,
+      "score": 98.9,
       "dimensions": {
         "complexitySeverity": 0.025,
         "locSeverity": 0,
         "couplingSeverity": 0.001,
-        "deadCodeRatio": 0.207
+        "deadCodeRatio": 0.007
       },
       "counts": {
-        "activeHotspots": 89,
-        "deletionCandidates": 24,
-        "stabilityHubs": 11
+        "activeHotspots": 111,
+        "deletionCandidates": 1,
+        "stabilityHubs": 10
       }
     },
     "deadCode": {
@@ -116,10 +116,10 @@
       "analyzer": "knip",
       "version": "6.59.0",
       "configSource": "fallback",
-      "unusedFiles": 1,
-      "unusedExports": 26,
-      "unusedTypes": 18,
-      "unusedDependencies": 2,
+      "unusedFiles": 0,
+      "unusedExports": 1,
+      "unusedTypes": 0,
+      "unusedDependencies": 0,
       "unlistedDependencies": 0,
       "unresolvedImports": 0
     }

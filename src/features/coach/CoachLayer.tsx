@@ -1,9 +1,7 @@
-import AnalystPanel, { AnalystPanelProps } from './components/AnalystPanel';
-import { CoachPanel, CoachPanelProps } from './components/CoachPanel';
+import AnalystPanel from './components/AnalystPanel';
+import { CoachPanel } from './components/CoachPanel';
 
 export const CoachLayer = {
     Analyst: AnalystPanel,
     Coach: CoachPanel
 };
-
-export type { AnalystPanelProps, CoachPanelProps };
