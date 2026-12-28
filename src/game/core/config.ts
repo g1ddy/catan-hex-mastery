@@ -25,13 +25,6 @@ const totalWidth = BOARD_CONFIG.BASE_WIDTH + (BOARD_CONFIG.VIEWBOX_PADDING * 2);
 const totalHeight = BOARD_CONFIG.BASE_HEIGHT + (BOARD_CONFIG.VIEWBOX_PADDING * 2);
 export const BOARD_VIEWBOX = `${-totalWidth / 2} ${-totalHeight / 2} ${totalWidth} ${totalHeight}`;
 
-export const COLORS = {
-  GHOST_VERTEX: 'white',
-  GHOST_OPACITY: 0.3,
-  EDGE_HIGHLIGHT: 'white',
-  EDGE_HIGHLIGHT_OPACITY: 0.5,
-};
-
 export const GAME_CONFIG = {
   mode: 'local' as const,
 };

@@ -34,7 +34,7 @@ export const getDistance = (a: CubeCoordinates, b: CubeCoordinates): number => {
   );
 };
 
-export const compareCoords = (a: CubeCoordinates, b: CubeCoordinates): boolean => {
+const compareCoords = (a: CubeCoordinates, b: CubeCoordinates): boolean => {
   return a.q === b.q && a.r === b.r && a.s === b.s;
 };
 

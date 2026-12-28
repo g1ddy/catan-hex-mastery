@@ -12,7 +12,7 @@ import {
 } from './profiles/MctsBotProfile';
 import type { CatanBotFactory } from './CatanPlayerBot';
 
-export type BotTier = 'fast' | 'deep';
+type BotTier = 'fast' | 'deep';
 export type BotPresetId = 'fast' | 'deep' | 'mixed';
 
 export interface BotPoolEntry {
@@ -142,12 +142,6 @@ export const RANDOM_BOT_ENTRY: BotPoolEntry = Object.freeze<BotPoolEntry>({
     tier: 'fast',
     createBot: (config) => new RandomCatanBot(config),
 });
-
-export const BOT_CYCLE: readonly BotPoolEntry[] = Object.freeze([
-    ...FAST_BOT_POOL,
-    ...DEEP_BOT_POOL,
-    RANDOM_BOT_ENTRY,
-]);
 
 export const BOT_SCENARIOS: Readonly<Record<string, readonly BotPoolEntry[]>> = Object.freeze({
     'fast-autoplay': [

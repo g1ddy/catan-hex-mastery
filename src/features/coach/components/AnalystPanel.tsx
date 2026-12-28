@@ -1,7 +1,7 @@
 import { BoardStats, GameState } from '../../../game/core/types';
 import { RefreshCw } from 'lucide-react';
 
-export interface AnalystPanelProps {
+interface AnalystPanelProps {
   stats: BoardStats;
   onRegenerate?: () => void;
   canRegenerate: boolean;

@@ -9,9 +9,9 @@ import { RobberControls } from './controls/RobberControls';
 import { BuildBar } from './controls/BuildBar';
 import { TurnControls } from './controls/TurnControls';
 
-export type { BuildMode, UiMode };
+export type { BuildMode };
 
-export interface GameControlsProps {
+interface GameControlsProps {
     G: GameState;
     ctx: GameContext;
     moves: ClientMoves;

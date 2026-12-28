@@ -17,8 +17,5 @@ export const Z_INDEX_FLOATING_UI = 100;
 // Z-index for the container of the main game controls on desktop.
 export const Z_INDEX_GAME_CONTROLS_CONTAINER = 20;
 
-// Z-index for the container of the player panel on mobile.
-export const Z_INDEX_PLAYER_PANEL_CONTAINER_MOBILE = 10;
-
 // The base z-index for the game board, which sits behind all UI elements.
 export const Z_INDEX_BOARD = 0;

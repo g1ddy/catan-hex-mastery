@@ -22,7 +22,7 @@ export interface OverlayVertexProps {
     showResourceHeatmap: boolean;
 }
 
-export function getOverlayVertexStyles(
+function getOverlayVertexStyles(
     isClickable: boolean,
     isTop3?: boolean,
     showResourceHeatmap?: boolean

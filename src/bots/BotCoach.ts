@@ -1,4 +1,4 @@
-import type { GameAction, GameContext, GameState, BotMove } from '../game/core/types';
+import type { GameAction, GameContext, GameState } from '../game/core/types';
 import { Coach } from '../game/analysis/coach';
 import { BotProfile, BALANCED_PROFILE } from './profiles/BotProfile';
 import { MoveScorer } from './logic/MoveScorer';
@@ -11,7 +11,7 @@ import {
     type BotCoachRecommendation,
 } from './logic/BotCoachSearch';
 
-export type { BotMove, BotCoachConfig, BotCoachRecommendation };
+export type { BotCoachConfig, BotCoachRecommendation };
 
 export class BotCoach {
     private readonly G: GameState;

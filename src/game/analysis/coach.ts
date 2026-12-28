@@ -189,11 +189,6 @@ export class Coach {
 
 // --- Backward Compatibility Wrappers ---
 
-export function getAllSettlementScores(G: GameState, playerID: string, ctx: GameContext): CoachRecommendation[] {
-    const coach = new Coach(G);
-    return coach.getAllSettlementScores(playerID, ctx);
-}
-
 export function getBestSettlementSpots(G: GameState, playerID: string, ctx: GameContext): CoachRecommendation[] {
     const coach = new Coach(G);
     return coach.getBestSettlementSpots(playerID, ctx);

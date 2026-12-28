@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react';
 import { useLocation, Navigate } from 'react-router-dom';
 import { GameClient } from '../GameClient';
 import {
-  BOT_CYCLE,
   BOT_SCENARIOS,
   DEFAULT_BOT_PRESET,
   isBotPresetId,
@@ -10,8 +9,6 @@ import {
   type BotPoolEntry,
 } from '../bots/botCycle';
 import type { CatanBotFactory } from '../bots/CatanPlayerBot';
-
-export { BOT_CYCLE };
 
 const MATCH_ID_REGEX = /^[a-zA-Z0-9-]+$/;
 

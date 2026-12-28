@@ -3,7 +3,7 @@ import { GameState } from '../../../game/core/types';
 import { StrategicAdvice } from '../../../game/analysis/coach';
 import { PlayerProductionPotential } from './PlayerProductionPotential';
 
-export interface CoachPanelProps {
+interface CoachPanelProps {
     G?: GameState;
     ctx?: GameContext;
     showResourceHeatmap: boolean;

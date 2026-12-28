@@ -48,7 +48,7 @@ export function rankSearchCandidates(
     });
 }
 
-export function getCanonicalActionKey(action: GameAction | CatanSearchAction): string {
+function getCanonicalActionKey(action: GameAction | CatanSearchAction): string {
     const moveName = ActionUtils.getMoveName(action);
     const args = ActionUtils.getMoveArgs(action) ?? [];
     return `${moveName}:${JSON.stringify(args)}`;

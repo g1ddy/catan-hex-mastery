@@ -1,7 +1,7 @@
-import { GameControls, GameControlsProps } from './components/GameControls';
-import { GameStatusBanner, GameStatusBannerProps } from './components/GameStatusBanner';
-import { PlayerPanel, PlayerPanelProps } from './components/PlayerPanel';
-import { GameNotification, GameNotificationProps } from './components/GameNotification';
+import { GameControls } from './components/GameControls';
+import { GameStatusBanner } from './components/GameStatusBanner';
+import { PlayerPanel } from './components/PlayerPanel';
+import { GameNotification } from './components/GameNotification';
 
 export const HUDLayer = {
     Controls: GameControls,
@@ -9,5 +9,3 @@ export const HUDLayer = {
     PlayerPanel: PlayerPanel,
     Notification: GameNotification
 };
-
-export type { GameControlsProps, GameStatusBannerProps, PlayerPanelProps, GameNotificationProps };

@@ -1,6 +1,6 @@
 import type { CatanEvaluatorWeights } from '../../game/ai/catan/CatanEvaluator';
 
-export type MctsStrategyId = 'balanced' | 'aggressive' | 'defensive' | 'expansive';
+type MctsStrategyId = 'balanced' | 'aggressive' | 'defensive' | 'expansive';
 
 export interface MctsBotProfile {
     readonly id: MctsStrategyId;
@@ -107,10 +107,3 @@ export const MCTS_BOT_PROFILES: readonly MctsBotProfile[] = Object.freeze([
     DEFENSIVE_MCTS_PROFILE,
     EXPANSIVE_MCTS_PROFILE,
 ]);
-
-export const MCTS_PROFILE_BY_ID: Readonly<Record<MctsStrategyId, MctsBotProfile>> = Object.freeze({
-    balanced: BALANCED_MCTS_PROFILE,
-    aggressive: AGGRESSIVE_MCTS_PROFILE,
-    defensive: DEFENSIVE_MCTS_PROFILE,
-    expansive: EXPANSIVE_MCTS_PROFILE,
-});

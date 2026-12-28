@@ -6,4 +6,4 @@ export { Bot } from 'boardgame.io/ai';
 export { Client } from 'boardgame.io/client';
 export { Local } from 'boardgame.io/multiplayer';
 // Remaining runtime compatibility types until #470 replaces boardgame.io.
-export type { Game, Ctx } from 'boardgame.io';
+export type { Ctx } from 'boardgame.io';

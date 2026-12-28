@@ -3,12 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { SlidersHorizontal } from 'lucide-react';
 import { Tooltip } from 'react-tooltip';
 import { GAME_CONFIG } from '../game/core/config';
-import {
-    BOT_PRESETS,
-    DEFAULT_BOT_PRESET,
-    isBotPresetId,
-    type BotPresetId,
-} from '../bots/botCycle';
+import { BOT_PRESETS, DEFAULT_BOT_PRESET, isBotPresetId, type BotPresetId } from '../bots/botCycle';
 import { BotPresetModal } from './BotPresetModal';
 import 'react-tooltip/dist/react-tooltip.css';
 
@@ -33,33 +28,10 @@ const getInitialPreset = (search: string): BotPresetId => {
 
 function HexClusterMark() {
     return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 40 40"
-            fill="none"
-            className="h-9 w-9 shrink-0 text-amber-400"
-        >
-            <polygon
-                points="20,3 28.5,8 28.5,18 20,23 11.5,18 11.5,8"
-                stroke="currentColor"
-                strokeWidth="2"
-                fill="currentColor"
-                fillOpacity="0.16"
-            />
-            <polygon
-                points="11.5,18 20,23 20,33 11.5,38 3,33 3,23"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                fill="currentColor"
-                fillOpacity="0.08"
-            />
-            <polygon
-                points="28.5,18 37,23 37,33 28.5,38 20,33 20,23"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                fill="currentColor"
-                fillOpacity="0.08"
-            />
+        <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" className="h-9 w-9 shrink-0 text-amber-400">
+            <polygon points="20,3 28.5,8 28.5,18 20,23 11.5,18 11.5,8" stroke="currentColor" strokeWidth="2" fill="currentColor" fillOpacity="0.16" />
+            <polygon points="11.5,18 20,23 20,33 11.5,38 3,33 3,23" stroke="currentColor" strokeWidth="1.75" fill="currentColor" fillOpacity="0.08" />
+            <polygon points="28.5,18 37,23 37,33 28.5,38 20,33 20,23" stroke="currentColor" strokeWidth="1.75" fill="currentColor" fillOpacity="0.08" />
         </svg>
     );
 }

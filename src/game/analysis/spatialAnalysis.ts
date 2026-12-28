@@ -7,10 +7,7 @@ import {
   getEdgesForVertex,
 } from '../geometry/hexUtils';
 import { safeGet } from '../core/utils/objectUtils';
-import {
-  getValidSettlementSpots,
-  getValidSetupSettlementSpots,
-} from '../rules/queries';
+import { getValidSettlementSpots } from '../rules/queries';
 import { getSettlementExpectedProduction } from './probability';
 
 /** Calculates cube-coordinate distance between two hex coordinates. */
@@ -138,15 +135,6 @@ export function getLegalSettlementCandidates(
   checkCost = false
 ): string[] {
   const spots = getValidSettlementSpots(G, playerID, checkCost);
-  return Array.from(spots).sort();
-}
-
-/**
- * Delegated legal query: Returns open legal setup settlement candidates.
- * Stably sorted.
- */
-export function getLegalSetupSettlementCandidates(G: GameState): string[] {
-  const spots = getValidSetupSettlementSpots(G);
   return Array.from(spots).sort();
 }
 

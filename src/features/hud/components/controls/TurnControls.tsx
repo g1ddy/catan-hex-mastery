@@ -12,14 +12,14 @@ interface TurnControlsProps {
     isRollingStage: boolean;
 }
 
-export function getEndTurnProps(isEndingTurn: boolean) {
+function getEndTurnProps(isEndingTurn: boolean) {
     return {
         label: isEndingTurn ? "Ending..." : "End",
         labelDesktop: isEndingTurn ? "Ending Turn..." : "End Turn",
     };
 }
 
-export function getRollProps(isRolling: boolean) {
+function getRollProps(isRolling: boolean) {
     return {
         label: isRolling ? "Rolling..." : "Roll",
     };
