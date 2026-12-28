@@ -29,7 +29,7 @@
 - `ts-node` (devDependency in `package.json`)
 
 
-**Last Updated:** 2026-12-27
+**Last Updated:** 2026-12-28
 
 ### 🏥 Repository Health Score: **88.0 / 100**
 
@@ -37,6 +37,24 @@
 *   **Total Graph Files**: 145
 *   **Measured Files**: 145
 *   **Unmeasured Files**: 0
+
+### 🧭 Maintainability Score: **96.7 / 100**
+* **Raw Severity Dimensions**: Complexity Excess `0.025` | LOC Excess `0` | Coupling Excess `0.001` | **Dead-Code Ratio**: 20.7%
+* **Hotspot Classification**: 89 Active Hotspot(s) | 24 Deletion Candidate(s) | 11 Stability Hub(s)
+
+**Architectural Stability Hubs (Low Complexity, High Fan-In):**
+- `src/game/core/constants.ts` (Fan-In: 20, Complexity: 1, Centrality: 0.1401)
+- `src/game/core/utils/objectUtils.ts` (Fan-In: 20, Complexity: 4, Centrality: 0.0193)
+- `src/game/core/config.ts` (Fan-In: 18, Complexity: 1, Centrality: 0.0203)
+- `src/features/shared/types.ts` (Fan-In: 14, Complexity: 1, Centrality: 0.0107)
+- `src/features/shared/config/uiConfig.tsx` (Fan-In: 9, Complexity: 1, Centrality: 0.0129)
+
+**Dead / Unused Complexity (Deletion Candidates Before Refactoring):**
+- `src/game/analysis/spatialAnalysis.ts` (Score: 79.4, Dead Findings: 1)
+- `src/game/analysis/coach.ts` (Score: 75.5, Dead Findings: 1)
+- `src/game/rules/queries.ts` (Score: 67.4, Dead Findings: 1)
+- `src/features/hud/components/GameControls.tsx` (Score: 66.6, Dead Findings: 1)
+- `src/game/ai/catan/CatanRolloutPolicy.ts` (Score: 62.4, Dead Findings: 2)
 
 ### 🔥 Top 10 High-Complexity Files (Compound Score)
 _Score = (LOC/10) + (Complexity*2) + (FanOut*2) + (Instability*20)_
