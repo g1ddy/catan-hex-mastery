@@ -24,7 +24,8 @@ The current health score and hotspot tables live in [`.maritime/complexity-repor
 The tracked [`.maritime/`](../.maritime/) directory is the authoritative generated bundle:
 
 - [`complexity-metrics.json`](../.maritime/complexity-metrics.json) — machine-readable per-file metrics.
-- [`complexity-report.md`](../.maritime/complexity-report.md) — human-readable health and hotspot report.
+- [`complexity-report.md`](../.maritime/complexity-report.md) — human-readable health, dead-code hygiene, and hotspot report.
+- [`dead-code.json`](../.maritime/dead-code.json) — normalized Knip dead-code and dependency-hygiene evidence.
 - [`dependency-graph.json`](../.maritime/dependency-graph.json) — canonical machine-readable structural evidence.
 - [`manifest.json`](../.maritime/manifest.json) — versioned bundle manifest and validation envelope.
 
