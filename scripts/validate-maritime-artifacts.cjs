@@ -1,6 +1,6 @@
 const { readFileSync } = require('node:fs');
 
-const EXPECTED_TOOL_VERSION = '0.1.0-beta.10';
+const EXPECTED_TOOL_VERSION = '0.1.0-beta.11';
 const EXPECTED_SOURCE_ROOT = 'src';
 const EXPECTED_DEAD_CODE_SCHEMA_VERSION = '1.0.0';
 const EXPECTED_DEAD_CODE_ARTIFACT = 'dead-code.json';

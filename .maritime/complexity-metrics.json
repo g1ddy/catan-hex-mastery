@@ -5,6 +5,8 @@
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
+    "centrality": 0.004,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/pages/GamePage.tsx": {
@@ -13,6 +15,10 @@
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
+    "centrality": 0.004,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/bots/botCycle.ts": {
@@ -21,6 +27,10 @@
     "instability": 0.73,
     "fanIn": 3,
     "fanOut": 8,
+    "centrality": 0.0068,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/bots/AggressiveBot.ts": {
@@ -29,6 +39,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0036,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/bots/CatanBot.ts": {
@@ -37,6 +49,8 @@
     "instability": 0.62,
     "fanIn": 5,
     "fanOut": 8,
+    "centrality": 0.0095,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/search/SearchRandom.ts": {
@@ -45,6 +59,8 @@
     "instability": 0,
     "fanIn": 8,
     "fanOut": 0,
+    "centrality": 0.0186,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/game/analysis/coach.ts": {
@@ -53,6 +69,10 @@
     "instability": 0.43,
     "fanIn": 16,
     "fanOut": 12,
+    "centrality": 0.0153,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/core/types.ts": {
@@ -61,6 +81,10 @@
     "instability": 0.01,
     "fanIn": 82,
     "fanOut": 1,
+    "centrality": 0.1452,
+    "deadCodeFindings": 6,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/core/constants.ts": {
@@ -69,6 +93,8 @@
     "instability": 0,
     "fanIn": 20,
     "fanOut": 0,
+    "centrality": 0.1401,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/game/core/validation.ts": {
@@ -77,6 +103,8 @@
     "instability": 0.08,
     "fanIn": 12,
     "fanOut": 1,
+    "centrality": 0.0121,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/geometry/hexUtils.ts": {
@@ -85,6 +113,10 @@
     "instability": 0.12,
     "fanIn": 15,
     "fanOut": 2,
+    "centrality": 0.0163,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/geometry/math.ts": {
@@ -93,6 +125,10 @@
     "instability": 0,
     "fanIn": 2,
     "fanOut": 0,
+    "centrality": 0.0107,
+    "deadCodeFindings": 3,
+    "isDeadFile": false,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/game/rules/queries.ts": {
@@ -101,6 +137,10 @@
     "instability": 0.5,
     "fanIn": 8,
     "fanOut": 8,
+    "centrality": 0.0095,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/mechanics/costs.ts": {
@@ -109,6 +149,8 @@
     "instability": 0.29,
     "fanIn": 5,
     "fanOut": 2,
+    "centrality": 0.0061,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/game/core/config.ts": {
@@ -117,6 +159,10 @@
     "instability": 0.05,
     "fanIn": 18,
     "fanOut": 1,
+    "centrality": 0.0203,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/game/rules/robberRules.ts": {
@@ -125,6 +171,8 @@
     "instability": 0.67,
     "fanIn": 2,
     "fanOut": 4,
+    "centrality": 0.0044,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/core/utils/objectUtils.ts": {
@@ -133,6 +181,8 @@
     "instability": 0,
     "fanIn": 20,
     "fanOut": 0,
+    "centrality": 0.0193,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/game/mechanics/resources.ts": {
@@ -141,6 +191,8 @@
     "instability": 0.5,
     "fanIn": 4,
     "fanOut": 4,
+    "centrality": 0.0052,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/rules/spatial.ts": {
@@ -149,6 +201,8 @@
     "instability": 0.5,
     "fanIn": 4,
     "fanOut": 4,
+    "centrality": 0.0069,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/analysis/adviceConstants.ts": {
@@ -157,6 +211,8 @@
     "instability": 0,
     "fanIn": 2,
     "fanOut": 0,
+    "centrality": 0.005,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/game/analysis/advisors/RoadAdvisor.ts": {
@@ -165,6 +221,8 @@
     "instability": 0.86,
     "fanIn": 1,
     "fanOut": 6,
+    "centrality": 0.0041,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/analysis/analyst.ts": {
@@ -173,6 +231,8 @@
     "instability": 0.33,
     "fanIn": 2,
     "fanOut": 1,
+    "centrality": 0.0041,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/game/mechanics/production.ts": {
@@ -181,6 +241,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0063,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/analysis/types.ts": {
@@ -189,6 +251,8 @@
     "instability": 0,
     "fanIn": 5,
     "fanOut": 0,
+    "centrality": 0.0061,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/game/analysis/advisors/SpatialAdvisor.ts": {
@@ -197,6 +261,8 @@
     "instability": 0.83,
     "fanIn": 2,
     "fanOut": 10,
+    "centrality": 0.0047,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/mechanics/scoring.ts": {
@@ -205,6 +271,8 @@
     "instability": 0,
     "fanIn": 1,
     "fanOut": 0,
+    "centrality": 0.0033,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/game/analysis/advisors/TradeAdvisor.ts": {
@@ -213,6 +281,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0041,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/mechanics/trade.ts": {
@@ -221,6 +291,10 @@
     "instability": 0.33,
     "fanIn": 6,
     "fanOut": 3,
+    "centrality": 0.0068,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/rules/enumerator.ts": {
@@ -229,6 +303,8 @@
     "instability": 0.6,
     "fanIn": 4,
     "fanOut": 6,
+    "centrality": 0.0052,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/rules/validator.ts": {
@@ -237,6 +313,8 @@
     "instability": 0.4,
     "fanIn": 6,
     "fanOut": 4,
+    "centrality": 0.0067,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/rules/moveValidation.ts": {
@@ -245,6 +323,8 @@
     "instability": 0.92,
     "fanIn": 1,
     "fanOut": 11,
+    "centrality": 0.0047,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/rules/economy.ts": {
@@ -253,6 +333,10 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0032,
+    "deadCodeFindings": 2,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/bots/BotCoach.ts": {
@@ -261,6 +345,10 @@
     "instability": 0.86,
     "fanIn": 1,
     "fanOut": 6,
+    "centrality": 0.0038,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/bots/logic/BotCoachSearch.ts": {
@@ -269,6 +357,10 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0034,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/ai/catan/index.ts": {
@@ -277,6 +369,8 @@
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
+    "centrality": 0.0043,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/catan/CatanEvaluator.ts": {
@@ -285,6 +379,10 @@
     "instability": 0.73,
     "fanIn": 3,
     "fanOut": 8,
+    "centrality": 0.0077,
+    "deadCodeFindings": 3,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/analysis/production.ts": {
@@ -293,6 +391,8 @@
     "instability": 0.67,
     "fanIn": 2,
     "fanOut": 4,
+    "centrality": 0.0043,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/analysis/spatialAnalysis.ts": {
@@ -301,6 +401,10 @@
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
+    "centrality": 0.0043,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/analysis/probability.ts": {
@@ -309,6 +413,8 @@
     "instability": 0.67,
     "fanIn": 2,
     "fanOut": 4,
+    "centrality": 0.0042,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/search/MctsPolicies.ts": {
@@ -317,6 +423,8 @@
     "instability": 0.44,
     "fanIn": 5,
     "fanOut": 4,
+    "centrality": 0.0061,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/search/MctsNode.ts": {
@@ -325,6 +433,8 @@
     "instability": 0.2,
     "fanIn": 4,
     "fanOut": 1,
+    "centrality": 0.006,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/search/SearchGame.ts": {
@@ -333,6 +443,8 @@
     "instability": 0.11,
     "fanIn": 8,
     "fanOut": 1,
+    "centrality": 0.0128,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/game/ai/search/SearchResult.ts": {
@@ -341,6 +453,8 @@
     "instability": 0,
     "fanIn": 3,
     "fanOut": 0,
+    "centrality": 0.005,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/game/ai/catan/CatanSearchState.ts": {
@@ -349,6 +463,8 @@
     "instability": 0.2,
     "fanIn": 4,
     "fanOut": 1,
+    "centrality": 0.0053,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/game/ai/catan/CatanRolloutPolicy.ts": {
@@ -357,6 +473,10 @@
     "instability": 0.86,
     "fanIn": 1,
     "fanOut": 6,
+    "centrality": 0.0036,
+    "deadCodeFindings": 2,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/ai/catan/CatanSearchAction.ts": {
@@ -365,6 +485,8 @@
     "instability": 0.25,
     "fanIn": 3,
     "fanOut": 1,
+    "centrality": 0.0044,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/game/ai/catan/CatanSearchGame.ts": {
@@ -373,6 +495,8 @@
     "instability": 0.89,
     "fanIn": 1,
     "fanOut": 8,
+    "centrality": 0.0036,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/moves/execution.ts": {
@@ -381,6 +505,8 @@
     "instability": 0.89,
     "fanIn": 1,
     "fanOut": 8,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/rules/lifecycle.ts": {
@@ -389,6 +515,8 @@
     "instability": 0.57,
     "fanIn": 3,
     "fanOut": 4,
+    "centrality": 0.0037,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/mechanics/turnOrder.ts": {
@@ -397,6 +525,8 @@
     "instability": 0,
     "fanIn": 2,
     "fanOut": 0,
+    "centrality": 0.0041,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/game/moves/build.ts": {
@@ -405,6 +535,8 @@
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/moves/robber.ts": {
@@ -413,6 +545,8 @@
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/moves/roll.ts": {
@@ -421,6 +555,8 @@
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/moves/setup.ts": {
@@ -429,6 +565,8 @@
     "instability": 0.83,
     "fanIn": 2,
     "fanOut": 10,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/generation/boardGen.ts": {
@@ -437,6 +575,8 @@
     "instability": 0.67,
     "fanIn": 2,
     "fanOut": 4,
+    "centrality": 0.0033,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/mechanics/boardStats.ts": {
@@ -445,6 +585,8 @@
     "instability": 0.5,
     "fanIn": 2,
     "fanOut": 2,
+    "centrality": 0.0033,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/moves/trade.ts": {
@@ -453,6 +595,8 @@
     "instability": 0.67,
     "fanIn": 2,
     "fanOut": 4,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/search/index.ts": {
@@ -461,6 +605,8 @@
     "instability": 0.8,
     "fanIn": 2,
     "fanOut": 8,
+    "centrality": 0.0043,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/search/MctsEngine.ts": {
@@ -469,6 +615,8 @@
     "instability": 0.91,
     "fanIn": 1,
     "fanOut": 10,
+    "centrality": 0.0033,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/search/SearchConfig.ts": {
@@ -477,6 +625,8 @@
     "instability": 0,
     "fanIn": 2,
     "fanOut": 0,
+    "centrality": 0.0037,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/ai/search/UctSelectionPolicy.ts": {
@@ -485,6 +635,8 @@
     "instability": 0.6,
     "fanIn": 2,
     "fanOut": 3,
+    "centrality": 0.0037,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/bots/utils/ActionUtils.ts": {
@@ -493,6 +645,8 @@
     "instability": 0.2,
     "fanIn": 4,
     "fanOut": 1,
+    "centrality": 0.0056,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/bots/logic/MoveScorer.ts": {
@@ -501,6 +655,8 @@
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
+    "centrality": 0.0037,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/bots/profiles/BotProfile.ts": {
@@ -509,6 +665,8 @@
     "instability": 0,
     "fanIn": 8,
     "fanOut": 0,
+    "centrality": 0.0114,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/bots/logic/OptimalMoveFilter.ts": {
@@ -517,6 +675,8 @@
     "instability": 0.89,
     "fanIn": 1,
     "fanOut": 8,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/bots/CatanPlayerBot.ts": {
@@ -525,6 +685,10 @@
     "instability": 0.13,
     "fanIn": 7,
     "fanOut": 1,
+    "centrality": 0.0086,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/bots/BalancedBot.ts": {
@@ -533,6 +697,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0036,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/bots/CatanMCTSBot.ts": {
@@ -541,6 +707,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0036,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/bots/profiles/MctsBotProfile.ts": {
@@ -549,6 +717,10 @@
     "instability": 0.33,
     "fanIn": 2,
     "fanOut": 1,
+    "centrality": 0.0043,
+    "deadCodeFindings": 2,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/bots/DefensiveBot.ts": {
@@ -557,6 +729,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0036,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/bots/ExpansiveBot.ts": {
@@ -565,6 +739,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0036,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/bots/RandomBot.ts": {
@@ -573,6 +749,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0036,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/GameClient.tsx": {
@@ -581,6 +759,8 @@
     "instability": 0.9,
     "fanIn": 1,
     "fanOut": 9,
+    "centrality": 0.004,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/adapters/runtime/boardgameBotAdapter.ts": {
@@ -589,6 +769,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/adapters/runtime/boardgame.ts": {
@@ -597,6 +779,10 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0036,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/adapters/runtime/boardgameMoves.ts": {
@@ -605,6 +791,8 @@
     "instability": 0.5,
     "fanIn": 3,
     "fanOut": 3,
+    "centrality": 0.0048,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/adapters/runtime/BoardgameView.tsx": {
@@ -613,6 +801,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/game/GameScreen.tsx": {
@@ -621,6 +811,8 @@
     "instability": 0.92,
     "fanIn": 1,
     "fanOut": 12,
+    "centrality": 0.0038,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/board/BoardLayer.tsx": {
@@ -629,6 +821,8 @@
     "instability": 0.94,
     "fanIn": 1,
     "fanOut": 15,
+    "centrality": 0.0031,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/adapters/rendering/hexgrid.ts": {
@@ -637,6 +831,8 @@
     "instability": 0.25,
     "fanIn": 3,
     "fanOut": 1,
+    "centrality": 0.0041,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/coach/hooks/useCoachData.ts": {
@@ -645,6 +841,8 @@
     "instability": 0.67,
     "fanIn": 3,
     "fanOut": 6,
+    "centrality": 0.0041,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/shared/types.ts": {
@@ -653,6 +851,8 @@
     "instability": 0,
     "fanIn": 14,
     "fanOut": 0,
+    "centrality": 0.0107,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/features/coach/logic/coachUtils.ts": {
@@ -661,6 +861,8 @@
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/coach/types.ts": {
@@ -669,6 +871,8 @@
     "instability": 0.33,
     "fanIn": 2,
     "fanOut": 1,
+    "centrality": 0.0041,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/shared/constants/z-indices.ts": {
@@ -677,6 +881,10 @@
     "instability": 0,
     "fanIn": 4,
     "fanOut": 0,
+    "centrality": 0.0053,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/board/components/GameHex.tsx": {
@@ -685,6 +893,8 @@
     "instability": 0.86,
     "fanIn": 1,
     "fanOut": 6,
+    "centrality": 0.0031,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/shared/config/uiConfig.tsx": {
@@ -693,6 +903,8 @@
     "instability": 0.18,
     "fanIn": 9,
     "fanOut": 2,
+    "centrality": 0.0129,
+    "hotspotCategory": "stability-hub",
     "scanned": true
   },
   "src/features/board/components/NumberToken.tsx": {
@@ -701,6 +913,8 @@
     "instability": 0.5,
     "fanIn": 1,
     "fanOut": 1,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/board/components/helpers.tsx": {
@@ -709,6 +923,8 @@
     "instability": 0.67,
     "fanIn": 3,
     "fanOut": 6,
+    "centrality": 0.0037,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/board/components/HexOverlays.tsx": {
@@ -717,6 +933,8 @@
     "instability": 0.82,
     "fanIn": 2,
     "fanOut": 9,
+    "centrality": 0.0033,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/geometry/staticGeometry.ts": {
@@ -725,6 +943,10 @@
     "instability": 0.6,
     "fanIn": 2,
     "fanOut": 3,
+    "centrality": 0.0034,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/features/board/components/HexEdges.tsx": {
@@ -733,6 +955,8 @@
     "instability": 0.92,
     "fanIn": 1,
     "fanOut": 12,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/shared/utils/feedback.ts": {
@@ -741,6 +965,8 @@
     "instability": 0.2,
     "fanIn": 4,
     "fanOut": 1,
+    "centrality": 0.0042,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/board/components/OverlayEdge.tsx": {
@@ -749,6 +975,10 @@
     "instability": 0.5,
     "fanIn": 1,
     "fanOut": 1,
+    "centrality": 0.0031,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/features/board/components/Port.tsx": {
@@ -757,6 +987,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0031,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/board/components/HexVertices.tsx": {
@@ -765,6 +997,8 @@
     "instability": 0.9,
     "fanIn": 1,
     "fanOut": 9,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/board/components/OverlayVertex.tsx": {
@@ -773,6 +1007,10 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0032,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/features/hud/components/GameControls.tsx": {
@@ -781,6 +1019,10 @@
     "instability": 0.82,
     "fanIn": 2,
     "fanOut": 9,
+    "centrality": 0.0044,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/features/hud/hooks/useGameControls.ts": {
@@ -789,6 +1031,8 @@
     "instability": 0.89,
     "fanIn": 1,
     "fanOut": 8,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/hooks/useTradeLogic.ts": {
@@ -797,6 +1041,8 @@
     "instability": 0.67,
     "fanIn": 2,
     "fanOut": 4,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/components/controls/BuildBar.tsx": {
@@ -805,6 +1051,8 @@
     "instability": 0.86,
     "fanIn": 1,
     "fanOut": 6,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/components/controls/RobberControls.tsx": {
@@ -813,6 +1061,8 @@
     "instability": 0.5,
     "fanIn": 1,
     "fanOut": 1,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/components/controls/ActionButton.tsx": {
@@ -821,6 +1071,8 @@
     "instability": 0.33,
     "fanIn": 2,
     "fanOut": 1,
+    "centrality": 0.0065,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/hud/components/controls/SetupControls.tsx": {
@@ -829,6 +1081,8 @@
     "instability": 0.75,
     "fanIn": 1,
     "fanOut": 3,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/components/controls/TurnControls.tsx": {
@@ -837,6 +1091,10 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0032,
+    "deadCodeFindings": 2,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/features/board/components/BuildingIcon.tsx": {
@@ -845,6 +1103,8 @@
     "instability": 0.5,
     "fanIn": 1,
     "fanOut": 1,
+    "centrality": 0.0037,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/board/hooks/useBoardInteractions.ts": {
@@ -853,6 +1113,8 @@
     "instability": 0.75,
     "fanIn": 1,
     "fanOut": 3,
+    "centrality": 0.0031,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/board/hooks/useGameEffects.ts": {
@@ -861,6 +1123,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0031,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/coach/CoachLayer.tsx": {
@@ -869,6 +1133,10 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0031,
+    "deadCodeFindings": 2,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/features/coach/components/AnalystPanel.tsx": {
@@ -877,6 +1145,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0042,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/coach/components/CoachPanel.tsx": {
@@ -885,6 +1155,8 @@
     "instability": 0.75,
     "fanIn": 1,
     "fanOut": 3,
+    "centrality": 0.0042,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/coach/components/PlayerProductionPotential.tsx": {
@@ -893,6 +1165,8 @@
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
+    "centrality": 0.004,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/shared/components/ResourceIconRow.tsx": {
@@ -901,6 +1175,8 @@
     "instability": 0.5,
     "fanIn": 2,
     "fanOut": 2,
+    "centrality": 0.005,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/coach/components/PlayerProduction.tsx": {
@@ -909,6 +1185,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/coach/components/ResourceDistribution.tsx": {
@@ -917,6 +1195,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/HUDLayer.tsx": {
@@ -925,6 +1205,10 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0031,
+    "deadCodeFindings": 4,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/features/hud/components/GameNotification.tsx": {
@@ -933,6 +1217,8 @@
     "instability": 0.86,
     "fanIn": 1,
     "fanOut": 6,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/shared/components/DiceIcons.tsx": {
@@ -941,6 +1227,8 @@
     "instability": 0.33,
     "fanIn": 2,
     "fanOut": 1,
+    "centrality": 0.0041,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/hooks/useAutoDismissNotification.ts": {
@@ -949,6 +1237,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/components/notifications/ProductionNotification.tsx": {
@@ -957,6 +1247,8 @@
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/components/constants/emojis.ts": {
@@ -965,6 +1257,8 @@
     "instability": 0,
     "fanIn": 3,
     "fanOut": 0,
+    "centrality": 0.0055,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/hud/components/notifications/RobberNotification.tsx": {
@@ -973,6 +1267,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0034,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/components/GameStatusBanner.tsx": {
@@ -981,6 +1277,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/hooks/useGameStatusMessage.ts": {
@@ -989,6 +1287,8 @@
     "instability": 0.71,
     "fanIn": 2,
     "fanOut": 5,
+    "centrality": 0.0043,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/logic/statusMessageUtils.ts": {
@@ -997,6 +1297,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0037,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/hud/components/PlayerPanel.tsx": {
@@ -1005,6 +1307,10 @@
     "instability": 0.75,
     "fanIn": 1,
     "fanOut": 3,
+    "centrality": 0.0035,
+    "deadCodeFindings": 1,
+    "isDeadFile": false,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/features/game/constants.ts": {
@@ -1013,6 +1319,8 @@
     "instability": 0,
     "fanIn": 1,
     "fanOut": 0,
+    "centrality": 0.0031,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/game/GameLayout.tsx": {
@@ -1021,6 +1329,8 @@
     "instability": 0.92,
     "fanIn": 1,
     "fanOut": 12,
+    "centrality": 0.0031,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/coach/components/AnalystShell.tsx": {
@@ -1029,6 +1339,8 @@
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/shared/constants/labels.ts": {
@@ -1037,6 +1349,8 @@
     "instability": 0,
     "fanIn": 3,
     "fanOut": 0,
+    "centrality": 0.005,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/shared/hooks/useIsMobile.ts": {
@@ -1045,6 +1359,8 @@
     "instability": 0.2,
     "fanIn": 4,
     "fanOut": 1,
+    "centrality": 0.0055,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/coach/components/CoachShell.tsx": {
@@ -1053,6 +1369,8 @@
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/game/components/TooltipRenderers.tsx": {
@@ -1061,6 +1379,8 @@
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
+    "centrality": 0.0032,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/game/hooks/useViewportDvh.ts": {
@@ -1069,6 +1389,8 @@
     "instability": 0.5,
     "fanIn": 1,
     "fanOut": 1,
+    "centrality": 0.0032,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/features/game/hooks/useAutoResolveRoll.ts": {
@@ -1077,6 +1399,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0031,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/game/hooks/useGameScreenState.ts": {
@@ -1085,6 +1409,8 @@
     "instability": 0.88,
     "fanIn": 1,
     "fanOut": 7,
+    "centrality": 0.0031,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/Game.ts": {
@@ -1093,6 +1419,8 @@
     "instability": 0.95,
     "fanIn": 1,
     "fanOut": 18,
+    "centrality": 0.0035,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/core/utils/sanitize.ts": {
@@ -1101,6 +1429,8 @@
     "instability": 0,
     "fanIn": 1,
     "fanOut": 0,
+    "centrality": 0.003,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/analysis/CoachPlugin.ts": {
@@ -1109,6 +1439,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.003,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/pages/SetupPage.tsx": {
@@ -1117,6 +1449,8 @@
     "instability": 0.89,
     "fanIn": 1,
     "fanOut": 8,
+    "centrality": 0.004,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/pages/BotPresetModal.tsx": {
@@ -1125,6 +1459,8 @@
     "instability": 0.75,
     "fanIn": 1,
     "fanOut": 3,
+    "centrality": 0.004,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/features/shared/components/ModalDialog.tsx": {
@@ -1133,6 +1469,8 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
+    "centrality": 0.0045,
+    "hotspotCategory": "active-hotspot",
     "scanned": true
   },
   "src/game/analysis/index.ts": {
@@ -1141,6 +1479,10 @@
     "instability": 1,
     "fanIn": 0,
     "fanOut": 4,
+    "centrality": 0.0028,
+    "deadCodeFindings": 1,
+    "isDeadFile": true,
+    "hotspotCategory": "deletion-candidate",
     "scanned": true
   },
   "src/game/testUtils.ts": {
@@ -1149,6 +1491,8 @@
     "instability": 1,
     "fanIn": 0,
     "fanOut": 2,
+    "centrality": 0.0028,
+    "hotspotCategory": "normal",
     "scanned": true
   },
   "src/main.tsx": {
@@ -1157,6 +1501,8 @@
     "instability": 1,
     "fanIn": 0,
     "fanOut": 4,
+    "centrality": 0.0028,
+    "hotspotCategory": "normal",
     "scanned": true
   }
 }

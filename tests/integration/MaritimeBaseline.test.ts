@@ -76,13 +76,13 @@ const createBundle = (): Bundle => new Map([
   ['complexity-report.md', '**Last Updated:** 2026-08-28\n\nHealth: 100\n'],
   ['dead-code.json', '{"schemaVersion":"1.0.0","summary":{"unusedFiles":0}}\n'],
   ['dependency-graph.json', '{"modules":[]}\n'],
-  ['manifest.json', JSON.stringify({ schemaVersion: 1, generatedAt: '2026-08-28T00:00:00.000Z', toolVersion: '0.1.0-beta.10' }, null, 2)],
+  ['manifest.json', JSON.stringify({ schemaVersion: 1, generatedAt: '2026-08-28T00:00:00.000Z', toolVersion: '0.1.0-beta.11' }, null, 2)],
 ]);
 
 const createValidArtifacts = (): MaritimeArtifactsFixture => ({
   manifest: {
     schemaVersion: '1.0.0',
-    toolVersion: '0.1.0-beta.10',
+    toolVersion: '0.1.0-beta.11',
     sourceRoots: ['src'],
     artifacts: {
       graph: 'dependency-graph.json',
@@ -157,7 +157,7 @@ describe('Maritime substantive baseline comparison', () => {
   it('ignores a manifest generatedAt-only change', () => {
     const baseline = createBundle();
     const generated = createBundle();
-    generated.set('manifest.json', JSON.stringify({ schemaVersion: 1, generatedAt: '2026-08-29T12:34:56.000Z', toolVersion: '0.1.0-beta.10' }, null, 2));
+    generated.set('manifest.json', JSON.stringify({ schemaVersion: 1, generatedAt: '2026-08-29T12:34:56.000Z', toolVersion: '0.1.0-beta.11' }, null, 2));
 
     expect(compareBundles(baseline, generated)).toBe(true);
   });
@@ -167,7 +167,7 @@ describe('Maritime substantive baseline comparison', () => {
     ['report', 'complexity-report.md', '**Last Updated:** 2026-08-29\n\nHealth: 90\n'],
     ['dead-code', 'dead-code.json', '{"schemaVersion":"1.0.0","summary":{"unusedFiles":1}}\n'],
     ['graph', 'dependency-graph.json', '{"modules":[{"source":"src/example.ts"}]}\n'],
-    ['manifest', 'manifest.json', JSON.stringify({ schemaVersion: 2, generatedAt: '2026-08-29T12:34:56.000Z', toolVersion: '0.1.0-beta.10' }, null, 2)],
+    ['manifest', 'manifest.json', JSON.stringify({ schemaVersion: 2, generatedAt: '2026-08-29T12:34:56.000Z', toolVersion: '0.1.0-beta.11' }, null, 2)],
   ])('detects a substantive %s change', (_label, filePath, content) => {
     const baseline = createBundle();
     const generated = createBundle();
@@ -184,17 +184,17 @@ describe('Maritime substantive baseline comparison', () => {
 });
 
 describe('Maritime released consumer contract', () => {
-  it('pins compact, overview, and dead-code evidence to published beta.10', () => {
+  it('pins compact, overview, and dead-code evidence to published beta.11', () => {
     const packageJson = JSON.parse(readFileSync('package.json', 'utf8')) as {
       scripts?: Record<string, string>;
     };
     const workflow = readFileSync('.github/workflows/maritime-comparison.yml', 'utf8');
 
-    expect(packageJson.scripts?.['generate:graph']).toContain('@dependency-maritime/cli@0.1.0-beta.10');
+    expect(packageJson.scripts?.['generate:graph']).toContain('@dependency-maritime/cli@0.1.0-beta.11');
     expect(packageJson.scripts?.['generate:graph']).toContain('--graph-profile compact-architecture');
     expect(packageJson.scripts?.['analyze:maritime']).toContain('--dead-code');
-    expect(workflow).toContain('npx --yes --package=@dependency-maritime/cli@0.1.0-beta.10 maritime graph');
-    expect(workflow).toContain('uses: g1ddy/dependency-maritime@479aa2cbc1ffb90ee07ff6e937ef561825005e89');
+    expect(workflow).toContain('npx --yes --package=@dependency-maritime/cli@0.1.0-beta.11 maritime graph');
+    expect(workflow).toContain('uses: g1ddy/dependency-maritime@52d1ac1f3e3ebe783f9ede4c4008d7444a51ca2c');
     expect(workflow).toContain("dead-code: 'true'");
     expect(workflow).toContain('--output docs/images/dependency-overview.svg');
     expect(workflow).toContain('--graph-profile architecture-overview');
