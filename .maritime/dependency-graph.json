@@ -64,7 +64,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -165,7 +164,6 @@
       "matchesDoNotFollow": true,
       "dependencyTypes": [
         "npm",
-        "npm-dev",
         "import"
       ]
     },
@@ -254,7 +252,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -2030,8 +2027,7 @@
         "src/game/analysis/coach.ts",
         "src/game/analysis/advisors/RoadAdvisor.ts",
         "src/game/analysis/advisors/SpatialAdvisor.ts",
-        "src/bots/logic/OptimalMoveFilter.ts",
-        "src/game/analysis/index.ts"
+        "src/bots/logic/OptimalMoveFilter.ts"
       ],
       "orphan": false
     },
@@ -3460,8 +3456,7 @@
         }
       ],
       "dependents": [
-        "src/game/ai/catan/CatanEvaluator.ts",
-        "src/game/analysis/index.ts"
+        "src/game/ai/catan/CatanEvaluator.ts"
       ],
       "orphan": false
     },
@@ -3563,8 +3558,7 @@
         }
       ],
       "dependents": [
-        "src/game/ai/catan/CatanEvaluator.ts",
-        "src/game/analysis/index.ts"
+        "src/game/ai/catan/CatanEvaluator.ts"
       ],
       "orphan": false
     },
@@ -3648,8 +3642,7 @@
         }
       ],
       "dependents": [
-        "src/game/analysis/spatialAnalysis.ts",
-        "src/game/analysis/index.ts"
+        "src/game/analysis/spatialAnalysis.ts"
       ],
       "orphan": false
     },
@@ -6448,7 +6441,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -7093,7 +7085,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -7323,7 +7314,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -7600,7 +7590,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -7889,7 +7878,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -8007,7 +7995,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -8128,7 +8115,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -8323,7 +8309,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -8637,7 +8622,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -8715,7 +8699,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -8798,7 +8781,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -8973,7 +8955,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -9057,7 +9038,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -9390,7 +9370,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -9474,7 +9453,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -9653,7 +9631,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -9859,7 +9836,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -9907,7 +9883,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -10586,7 +10561,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -10688,7 +10662,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -10867,7 +10840,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -10970,7 +10942,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -11302,7 +11273,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import",
             "pre-compilation-only"
           ],
@@ -11479,7 +11449,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -11583,7 +11552,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -11713,7 +11681,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -11760,7 +11727,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -11900,7 +11866,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -12409,7 +12374,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -12528,7 +12492,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "type-only",
             "import",
             "pre-compilation-only"
@@ -12577,7 +12540,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -12594,86 +12556,6 @@
       "dependents": [
         "src/pages/BotPresetModal.tsx"
       ],
-      "orphan": false
-    },
-    {
-      "source": "src/game/analysis/index.ts",
-      "valid": true,
-      "dependencies": [
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./probability",
-          "resolved": "src/game/analysis/probability.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./production",
-          "resolved": "src/game/analysis/production.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./spatialAnalysis",
-          "resolved": "src/game/analysis/spatialAnalysis.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        },
-        {
-          "circular": false,
-          "coreModule": false,
-          "couldNotResolve": false,
-          "dependencyTypes": [
-            "local",
-            "export"
-          ],
-          "dynamic": false,
-          "exoticallyRequired": false,
-          "followable": true,
-          "moduleSystem": "es6",
-          "module": "./types",
-          "resolved": "src/game/analysis/types.ts",
-          "valid": true,
-          "preCompilationOnly": false,
-          "matchesDoNotFollow": false
-        }
-      ],
-      "dependents": [],
       "orphan": false
     },
     {
@@ -12766,7 +12648,6 @@
           "couldNotResolve": false,
           "dependencyTypes": [
             "npm",
-            "npm-dev",
             "import"
           ],
           "dynamic": false,
@@ -12847,8 +12728,8 @@
     "error": 0,
     "ignore": 0,
     "info": 0,
-    "totalCruised": 164,
-    "totalDependenciesCruised": 574,
+    "totalCruised": 163,
+    "totalDependenciesCruised": 570,
     "violations": [],
     "warn": 0,
     "optionsUsed": {

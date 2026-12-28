@@ -9,7 +9,7 @@
   },
   "src/pages/GamePage.tsx": {
     "complexity": 6,
-    "loc": 113,
+    "loc": 110,
     "instability": 0.83,
     "fanIn": 1,
     "fanOut": 5,
@@ -17,7 +17,7 @@
   },
   "src/bots/botCycle.ts": {
     "complexity": 4,
-    "loc": 159,
+    "loc": 153,
     "instability": 0.73,
     "fanIn": 3,
     "fanOut": 8,
@@ -49,7 +49,7 @@
   },
   "src/game/analysis/coach.ts": {
     "complexity": 11,
-    "loc": 209,
+    "loc": 204,
     "instability": 0.43,
     "fanIn": 16,
     "fanOut": 12,
@@ -113,7 +113,7 @@
   },
   "src/game/core/config.ts": {
     "complexity": 1,
-    "loc": 76,
+    "loc": 69,
     "instability": 0.05,
     "fanIn": 18,
     "fanOut": 1,
@@ -187,7 +187,7 @@
     "complexity": 1,
     "loc": 24,
     "instability": 0,
-    "fanIn": 5,
+    "fanIn": 4,
     "fanOut": 0,
     "scanned": true
   },
@@ -249,7 +249,7 @@
   },
   "src/game/rules/economy.ts": {
     "complexity": 2,
-    "loc": 49,
+    "loc": 42,
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
@@ -290,24 +290,24 @@
   "src/game/analysis/production.ts": {
     "complexity": 10,
     "loc": 26,
-    "instability": 0.67,
-    "fanIn": 2,
+    "instability": 0.8,
+    "fanIn": 1,
     "fanOut": 4,
     "scanned": true
   },
   "src/game/analysis/spatialAnalysis.ts": {
     "complexity": 14,
-    "loc": 271,
-    "instability": 0.71,
-    "fanIn": 2,
+    "loc": 259,
+    "instability": 0.83,
+    "fanIn": 1,
     "fanOut": 5,
     "scanned": true
   },
   "src/game/analysis/probability.ts": {
     "complexity": 16,
     "loc": 188,
-    "instability": 0.67,
-    "fanIn": 2,
+    "instability": 0.8,
+    "fanIn": 1,
     "fanOut": 4,
     "scanned": true
   },
@@ -545,7 +545,7 @@
   },
   "src/bots/profiles/MctsBotProfile.ts": {
     "complexity": 1,
-    "loc": 117,
+    "loc": 110,
     "instability": 0.33,
     "fanIn": 2,
     "fanOut": 1,
@@ -673,7 +673,7 @@
   },
   "src/features/shared/constants/z-indices.ts": {
     "complexity": 1,
-    "loc": 25,
+    "loc": 22,
     "instability": 0,
     "fanIn": 4,
     "fanOut": 0,
@@ -865,7 +865,7 @@
   },
   "src/features/coach/CoachLayer.tsx": {
     "complexity": 1,
-    "loc": 10,
+    "loc": 8,
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
@@ -921,7 +921,7 @@
   },
   "src/features/hud/HUDLayer.tsx": {
     "complexity": 1,
-    "loc": 14,
+    "loc": 12,
     "instability": 0.8,
     "fanIn": 1,
     "fanOut": 4,
@@ -1113,7 +1113,7 @@
   },
   "src/pages/SetupPage.tsx": {
     "complexity": 6,
-    "loc": 301,
+    "loc": 273,
     "instability": 0.89,
     "fanIn": 1,
     "fanOut": 8,
@@ -1133,14 +1133,6 @@
     "instability": 0.67,
     "fanIn": 1,
     "fanOut": 2,
-    "scanned": true
-  },
-  "src/game/analysis/index.ts": {
-    "complexity": 1,
-    "loc": 5,
-    "instability": 1,
-    "fanIn": 0,
-    "fanOut": 4,
     "scanned": true
   },
   "src/game/testUtils.ts": {
