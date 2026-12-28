@@ -127,7 +127,7 @@ This runs `depcruise src --config config/dependency-cruiser.cjs`. The same unfil
 
 ### 2. Canonical Complexity & Hotspot Evidence
 
-The tracked [`.maritime/`](../.maritime/) directory contains the canonical complexity, dead-code, and hotspot evidence. The **Generated Artifacts** workflow consumes the released Maritime beta.10 Action at immutable commit `479aa2cbc1ffb90ee07ff6e937ef561825005e89` (`cli-v0.1.0-beta.10`) together with the matching published package `@dependency-maritime/cli@0.1.0-beta.10`. Maritime beta.10 requires Node 22.13 or newer; the workflow pins Node 22.13.0 for Maritime generation independently of Catan's broader application runtime support. It analyzes `src/` (including Knip dead-code and dependency-hygiene analysis via `--dead-code`), validates the artifact bundle, and renders the graphs from that same run. Do not edit generated Maritime outputs manually.
+The tracked [`.maritime/`](../.maritime/) directory contains the canonical complexity, dead-code, and hotspot evidence. The **Generated Artifacts** workflow consumes the released Maritime beta.11 Action at immutable commit `52d1ac1f3e3ebe783f9ede4c4008d7444a51ca2c` (`cli-v0.1.0-beta.11`) together with the matching published package `@dependency-maritime/cli@0.1.0-beta.11`. Maritime beta.11 requires Node 22.13 or newer; the workflow pins Node 22.13.0 for Maritime generation independently of Catan's broader application runtime support. It analyzes `src/` (including Knip dead-code and dependency-hygiene analysis via `--dead-code`), validates the artifact bundle, and renders the graphs from that same run. Do not edit generated Maritime outputs manually.
 
 For generated evidence, Catan passes `config/dependency-cruiser.maritime.cjs`. That file inherits all rules from `config/dependency-cruiser.cjs`, excludes `.test` / `.spec` modules from the evidence graph, and sets `tsPreCompilationDeps: 'specify'` so the compact renderer can distinguish secondary type/pre-compilation relationships. This does **not** relax `npm run check:arch`, `npm run build`, or `npm test`.
 
@@ -136,10 +136,10 @@ For generated evidence, Catan passes `config/dependency-cruiser.maritime.cjs`. T
 For local Maritime reproduction, use Node 22.13 or newer and install the matching published prerelease without saving it as a Catan dependency, then run the same analysis and rendering commands used by CI:
 
 ```bash
-npm install --no-save --package-lock=false @dependency-maritime/cli@0.1.0-beta.10
+npm install --no-save --package-lock=false @dependency-maritime/cli@0.1.0-beta.11
 npm run analyze:maritime
 npm run generate:graph
-npx --yes --package=@dependency-maritime/cli@0.1.0-beta.10 maritime graph \
+npx --yes --package=@dependency-maritime/cli@0.1.0-beta.11 maritime graph \
   --input .maritime \
   --output docs/images/dependency-overview.svg \
   --graph-profile architecture-overview
@@ -155,7 +155,7 @@ Dependency diagram presentation is derived directly from canonical Maritime evid
 - `docs/images/dependency-overview.svg` uses Maritime's `architecture-overview` profile to aggregate individual files into source-root-relative folder nodes. Use this for the high-level architectural shape and major area-to-area coupling.
 - `docs/images/dependency-graph.svg` uses Maritime's `compact-architecture` profile to preserve individual file nodes while reducing visual noise. Use this when investigating concrete dependencies.
 
-The detailed graph retains the repository script `npm run generate:graph`. The overview is rendered directly by the Generated Artifacts workflow with the same pinned Maritime beta.10 package rather than adding a package script solely for documentation generation.
+The detailed graph retains the repository script `npm run generate:graph`. The overview is rendered directly by the Generated Artifacts workflow with the same pinned Maritime beta.11 package rather than adding a package script solely for documentation generation.
 
 The overview deliberately changes information granularity through folder aggregation; the compact graph remains a local-only **file-level LR** graph with recursive folder namespaces, compact spacing, semantic node theming, secondary type/pre-compilation edges, sole-source-root elision, and edges-first paint order. Catan verifies both resulting presentations rather than maintaining a repository-owned renderer or historical reference image.
 
